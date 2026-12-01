@@ -1,0 +1,439 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yosemite South Entrance Guide — InnYosemite Blog</title>
+<meta name="description" content="Your guide to visiting Yosemite's South Entrance — Bass Lake, Oakhurst, hiking trails, snow season driving, wildlife safety, and what to pack, from the hosts of three InnYosemite homes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-alt:#F7F6F3; --text:#16181A; --text-dim:#6B6F76;
+  --line: rgba(22,24,26,0.09); --accent:#B5691F; --accent-ink:#FFFFFF; --surface:#FFFFFF;
+  color-scheme: light;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Inter",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+.wrap{ max-width:1240px; margin-inline:auto; padding-inline:24px; }
+@media (min-width:760px){ .wrap{ padding-inline:48px; } }
+
+/* ---------- nav (shared) ---------- */
+.nav{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.nav-inner{ max-width:1240px; margin-inline:auto; padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+@media (min-width:760px){ .nav-inner{ padding:22px 48px; } }
+.brand{ font-size:16px; font-weight:600; letter-spacing:-0.01em; }
+.brand span{ color:var(--accent); font-weight:600; }
+.nav-links{ display:none; gap:32px; font-size:14px; color:var(--text-dim); }
+@media (min-width:860px){ .nav-links{ display:flex; } }
+.nav-links a{ color:inherit; text-decoration:none; }
+.nav-links a:hover{ color:var(--text); }
+.nav-cta{ font-size:13.5px; font-weight:500; padding:10px 20px; border-radius:100px; background:var(--text); color:#fff; text-decoration:none; white-space:nowrap; }
+.nav-cta:hover{ background:var(--accent); }
+.nav-right{ display:flex; align-items:center; gap:18px; }
+.nav-social{ display:none; align-items:center; gap:14px; }
+@media (min-width:860px){ .nav-social{ display:flex; } }
+.nav-social a{ color:var(--text-dim); display:flex; }
+.nav-social a:hover{ color:var(--accent); }
+.nav-social svg{ width:17px; height:17px; }
+
+.nav-toggle{ display:flex; align-items:center; justify-content:center; width:38px; height:38px; border:none; background:transparent; cursor:pointer; color:var(--text); padding:0; flex:none; }
+@media (min-width:860px){ .nav-toggle{ display:none; } }
+.nav-toggle svg{ width:22px; height:22px; }
+.nav-toggle .icon-close{ display:none; }
+.nav-toggle.is-open .icon-menu{ display:none; }
+.nav-toggle.is-open .icon-close{ display:block; }
+.nav-mobile{ display:none; flex-direction:column; background:var(--surface); border-bottom:1px solid var(--line); padding:4px 24px 14px; }
+@media (min-width:760px){ .nav-mobile{ padding:4px 48px 18px; } }
+.nav-mobile.is-open{ display:flex; }
+@media (min-width:860px){ .nav-mobile{ display:none !important; } }
+.nav-mobile a{ padding:13px 2px; font-size:15px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--line); }
+.nav-mobile a:last-child{ border-bottom:none; }
+.nav-mobile a:hover{ color:var(--accent); }
+
+/* ---------- footer ---------- */
+.site-footer{ background:var(--bg-alt); border-top:1px solid var(--line); padding:72px 24px 28px; }
+@media (min-width:760px){ .site-footer{ padding:88px 48px 32px; } }
+.foot-inner{ max-width:1240px; margin-inline:auto; }
+.foot-grid{ display:flex; flex-direction:column; gap:48px; padding-bottom:48px; border-bottom:1px solid var(--line); }
+@media (min-width:760px){ .foot-grid{ flex-direction:row; justify-content:space-between; gap:24px; } }
+.foot-brand{ font-size:17px; font-weight:600; letter-spacing:-0.01em; margin-bottom:14px; }
+.foot-brand span{ color:var(--accent); }
+.foot-desc{ font-size:14px; line-height:1.6; color:var(--text-dim); max-width:32ch; margin:0; }
+.foot-cols{ display:flex; gap:56px; flex-wrap:wrap; }
+.foot-col h4{ font-size:12px; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.04em; margin:0 0 16px; }
+.foot-col{ display:flex; flex-direction:column; gap:11px; }
+.foot-col a{ font-size:14px; color:var(--text); text-decoration:none; }
+.foot-col a:hover{ color:var(--accent); }
+.foot-social{ display:flex; gap:14px; }
+.foot-social a{ color:var(--text); display:flex; }
+.foot-social a:hover{ color:var(--accent); }
+.foot-social svg{ width:18px; height:18px; }
+.foot-bottom{ display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; padding-top:24px; font-size:12.5px; color:var(--text-dim); }
+
+/* ---------- blog ---------- */
+.bg-hero{ position:relative; height:min(60vh,520px); min-height:360px; display:flex; align-items:flex-end; background-size:cover; background-position:center; }
+.bg-hero::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,8,0.05) 0%, rgba(10,10,8,0.72) 100%); }
+.bg-hero-inner{ position:relative; z-index:1; max-width:1240px; margin-inline:auto; padding:0 24px 42px; color:#fff; width:100%; }
+@media (min-width:760px){ .bg-hero-inner{ padding:0 48px 56px; } }
+.bg-kicker{ font-size:12.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; opacity:0.85; margin:0 0 10px; }
+.bg-hero h1{ font-family:"Fraunces",serif; font-weight:500; font-size:clamp(30px,5vw,52px); letter-spacing:-0.015em; line-height:1.08; margin:0 0 14px; max-width:16ch; }
+.bg-hero p{ margin:0; font-size:15.5px; line-height:1.6; max-width:52ch; opacity:0.92; }
+
+.bg-jump{ position:sticky; top:68px; z-index:40; background:rgba(255,255,255,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
+.bg-jump::-webkit-scrollbar{ display:none; }
+.bg-jump-inner{ display:flex; gap:8px; padding:12px 24px; max-width:1240px; margin-inline:auto; width:max-content; }
+@media (min-width:760px){ .bg-jump-inner{ padding:12px 48px; width:100%; justify-content:center; flex-wrap:wrap; } }
+.bg-jump a{ flex:none; font-size:13px; font-weight:500; color:var(--text-dim); text-decoration:none; padding:7px 15px; border-radius:100px; border:1px solid var(--line); white-space:nowrap; }
+.bg-jump a:hover{ color:var(--text); border-color:var(--accent); }
+
+.bg-article{ max-width:700px; margin-inline:auto; padding:64px 24px 8px; }
+@media (min-width:760px){ .bg-article{ padding:80px 48px 8px; } }
+.bg-intro{ font-size:17px; line-height:1.75; color:var(--text-dim); margin:0 0 8px; }
+.bg-intro strong{ color:var(--text); }
+
+.bg-section{ max-width:700px; margin-inline:auto; padding:56px 24px 0; scroll-margin-top:120px; }
+@media (min-width:760px){ .bg-section{ padding:68px 48px 0; } }
+.bg-tag{ display:inline-block; font-size:12px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--accent); margin:0 0 10px; }
+.bg-section h2{ font-family:"Fraunces",serif; font-weight:500; font-size:clamp(23px,3vw,30px); letter-spacing:-0.01em; margin:0 0 18px; line-height:1.2; }
+.bg-section p{ font-size:15.5px; line-height:1.75; color:var(--text); margin:0 0 18px; }
+.bg-section p.dim{ color:var(--text-dim); }
+.bg-photo{ height:280px; border-radius:14px; background-size:cover; background-position:center; margin:24px 0; }
+.bg-cap{ font-size:12.5px; color:var(--text-dim); margin:-14px 0 24px; text-align:right; }
+.bg-link{ display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:500; color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:1px; }
+.bg-link:hover{ opacity:0.75; }
+
+.bg-grid2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0; }
+@media (max-width:560px){ .bg-grid2{ grid-template-columns:1fr; } }
+.bg-grid2 .bg-photo{ margin:0; height:180px; }
+
+.bg-list{ list-style:none; margin:0 0 20px; padding:0; display:flex; flex-direction:column; gap:10px; }
+.bg-list li{ display:flex; align-items:flex-start; gap:10px; font-size:15px; line-height:1.55; color:var(--text); border-bottom:1px solid var(--line); padding-bottom:10px; }
+.bg-list li:last-child{ border-bottom:none; }
+.bg-list .ic{ flex:none; font-size:16px; line-height:1.4; }
+
+.bg-trailcard{ border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+.bg-trailcard h4{ margin:0 0 4px; font-size:15.5px; font-weight:600; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.bg-trailcard .lvl{ font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; padding:3px 9px; border-radius:100px; background:var(--bg-alt); color:var(--text-dim); white-space:nowrap; }
+.bg-trailcard p{ margin:0; font-size:14px; line-height:1.6; color:var(--text-dim); }
+
+.bg-callout{ border-radius:14px; background:var(--bg-alt); border:1px solid var(--line); padding:22px 24px; margin:24px 0; }
+.bg-callout.warn{ background:#FBF1E8; border-color:rgba(181,105,31,0.25); }
+.bg-callout h4{ margin:0 0 8px; font-size:14.5px; font-weight:600; display:flex; align-items:center; gap:8px; }
+.bg-callout p{ margin:0; font-size:14px; line-height:1.65; color:var(--text-dim); }
+.bg-callout p + p{ margin-top:10px; }
+.bg-callout a{ color:var(--accent); text-decoration:underline; }
+
+.bg-divider{ max-width:700px; margin:56px auto 0; padding:0 24px; }
+@media (min-width:760px){ .bg-divider{ padding:0 48px; } }
+.bg-divider hr{ border:none; border-top:1px solid var(--line); margin:0; }
+
+.bg-stays{ max-width:1240px; margin-inline:auto; padding:72px 24px; }
+@media (min-width:760px){ .bg-stays{ padding:88px 48px; } }
+.bg-stays-head{ text-align:center; max-width:600px; margin:0 auto 36px; }
+.bg-stays-head h2{ font-family:"Fraunces",serif; font-weight:500; font-size:clamp(24px,3vw,32px); letter-spacing:-0.01em; margin:0 0 10px; }
+.bg-stays-head p{ margin:0; font-size:15px; color:var(--text-dim); }
+.bg-stays-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+@media (max-width:900px){ .bg-stays-grid{ grid-template-columns:1fr; } }
+.bg-stay{ display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:14px; overflow:hidden; transition:box-shadow .2s ease, transform .2s ease; }
+.bg-stay:hover{ box-shadow:0 10px 28px rgba(22,24,26,0.09); transform:translateY(-2px); }
+.bg-stay-photo{ height:160px; background-size:cover; background-position:center; }
+.bg-stay-body{ padding:18px 20px 20px; }
+.bg-stay-body h3{ margin:0 0 4px; font-size:16px; font-weight:600; }
+.bg-stay-body p{ margin:0; font-size:13px; color:var(--text-dim); }
+.bg-stay-cta{ display:inline-flex; margin-top:12px; font-size:13px; font-weight:500; color:var(--accent); }
+
+.bg-cta{ max-width:1240px; margin-inline:auto; padding:8px 24px 90px; text-align:center; }
+@media (min-width:760px){ .bg-cta{ padding:8px 48px 104px; } }
+.bg-cta a{ display:inline-block; font-size:14px; font-weight:500; padding:13px 28px; border-radius:100px; background:var(--text); color:#fff; text-decoration:none; }
+.bg-cta a:hover{ background:var(--accent); }
+.bg-cta p{ margin:0 0 20px; font-size:14.5px; color:var(--text-dim); }
+</style>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" style="text-decoration:none;color:inherit;"><div class="brand">Inn<span>Yosemite</span></div></a>
+    <div class="nav-links">
+      <a href="/#homes">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div class="nav-social">
+        <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+      </div>
+      <a href="/" class="nav-cta">Our Homes</a>
+    </div>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+      <a href="/#homes">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </div>
+</nav>
+
+<div class="bg-hero" style="background-image:url('https://images.unsplash.com/photo-1565490952509-989db0cdb8ca?auto=format&amp;fit=crop&amp;w=1600&amp;q=80')">
+  <div class="bg-hero-inner">
+    <p class="bg-kicker">The InnYosemite Guide</p>
+    <h1>Everything you need for the Yosemite South Entrance</h1>
+    <p>Trails, lake days, snow-season driving, bears, and the small-town spots we actually send our own guests to &mdash; bookmark this page and come back before every trip.</p>
+  </div>
+</div>
+
+<div class="bg-jump">
+  <div class="bg-jump-inner">
+    <a href="#yosemite">🏔️ Yosemite</a>
+    <a href="#basslake">🚤 Bass Lake</a>
+    <a href="#town">🛍️ Oakhurst &amp; Events</a>
+    <a href="#hiking">🥾 Hiking Spots</a>
+    <a href="#packing">🎒 Packing Checklist</a>
+    <a href="#snow">❄️ Snow Safety</a>
+    <a href="#wildlife">🐻 Wildlife</a>
+    <a href="#planning">🗺️ Planning</a>
+  </div>
+</div>
+
+<div class="bg-article">
+  <p class="bg-intro">We host three homes a few minutes apart along Highway 41 &mdash; <strong>Sunset Terrace</strong>, <strong>WoodUStay</strong>, and <strong>Casa Rio</strong> &mdash; and this is the page we wish existed when we first started exploring this corner of the Sierra. No fluff, just the places, trails, and heads-up info we&rsquo;d tell a friend before their first visit.</p>
+</div>
+
+<section class="bg-section" id="yosemite">
+  <span class="bg-tag">🏔️ Yosemite National Park</span>
+  <h2>Where to point the car first</h2>
+  <p>You&rsquo;re closest to Yosemite&rsquo;s <strong>South Entrance</strong>, about 25&ndash;35 minutes from all three homes, which puts you right next to <strong>Mariposa Grove</strong>&rsquo;s giant sequoias &mdash; one of the easiest, most reliable first stops if you&rsquo;re short on time. From there it&rsquo;s another 45&ndash;60 minutes into Yosemite Valley for Half Dome views, Yosemite Falls, and Tunnel View.</p>
+  <div class="bg-photo" style="background-image:url('https://images.unsplash.com/photo-1765338022950-29fef6796d5c?auto=format&amp;fit=crop&amp;w=900&amp;q=80')"></div>
+  <p class="dim">Mariposa Grove requires a free timed-entry reservation for the shuttle in peak season, and the Valley fills its parking by mid-morning in summer &mdash; arriving before 9am makes a real difference.</p>
+  <div class="bg-callout">
+    <h4>📡 Before you go</h4>
+    <p>Road closures, shuttle schedules, and entry reservations change by season. We don&rsquo;t try to predict them here &mdash; check the park&rsquo;s own live conditions page the morning of your visit.</p>
+    <p><a href="https://www.nps.gov/yose/planyourvisit/conditions.htm" target="_blank" rel="noopener">nps.gov/yose &mdash; current conditions &amp; alerts →</a></p>
+  </div>
+</section>
+
+<section class="bg-section" id="basslake">
+  <span class="bg-tag">🚤 Bass Lake</span>
+  <h2>The easiest way to cool off</h2>
+  <p>Ten to twenty minutes from the homes, Bass Lake is where we send guests who want water without the Yosemite Valley crowds. Swim off the beach at Pines Village, rent a pontoon or jet ski for the afternoon, or just grab lunch lakeside at one of the marinas. It&rsquo;s shallow and warm by mid-summer, and quiet enough in spring and fall for a peaceful paddle.</p>
+  <div class="bg-photo" style="background-image:url('https://images.unsplash.com/photo-1617720585089-986bacbe40d8?auto=format&amp;fit=crop&amp;w=900&amp;q=80')"></div>
+  <p class="dim">Weekends get busy June through August &mdash; a weekday morning or a Sunday after 3pm is the lake at its best.</p>
+</section>
+
+<section class="bg-section" id="town">
+  <span class="bg-tag">🛍️ Oakhurst &amp; Local Events</span>
+  <h2>Small-town charm, five minutes away</h2>
+  <p>Downtown Oakhurst is your grocery run, your coffee stop, and your last-minute gear fix all in one. It&rsquo;s a real working mountain town, not a tourist strip &mdash; think local diners, a well-stocked outdoors shop, and a Saturday farmers&rsquo; market in warmer months. A few minutes further, <strong>Coarsegold Historic Village</strong> is worth a slow wander for antique shops and gold-rush-era buildings.</p>
+  <div class="bg-grid2">
+    <div class="bg-photo" style="background-image:url('https://images.unsplash.com/photo-1761850648640-2ee5870ee883?auto=format&amp;fit=crop&amp;w=600&amp;q=80')"></div>
+    <div class="bg-photo" style="background-image:url('https://images.unsplash.com/photo-1779397144136-72e790df7cdd?auto=format&amp;fit=crop&amp;w=600&amp;q=80')"></div>
+  </div>
+  <p>Oakhurst and the broader Eastern Madera County area run a steady calendar of seasonal events &mdash; summer concert series, fall harvest festivals, holiday light displays, and more. Dates shift every year, so rather than guess, we point guests to the sources that stay current.</p>
+  <div class="bg-callout">
+    <h4>🎪 What&rsquo;s on this week</h4>
+    <p>For an up-to-date local calendar, check the <a href="https://yosemitethisyear.com/" target="_blank" rel="noopener">Yosemite Sierra Visitors Bureau events page</a> or search &ldquo;Oakhurst events&rdquo; for the latest listings. If you&rsquo;re planning around something specific, <a href="/contact">ask us</a> &mdash; we usually know what&rsquo;s happening that week.</p>
+  </div>
+  <p>Looking for gaming and a change of pace after a day outdoors? <strong>Chukchansi Gold Resort &amp; Casino</strong> is 10&ndash;20 minutes from all three homes, with dining and live entertainment on top of the tables.</p>
+</section>
+
+<section class="bg-section" id="hiking">
+  <span class="bg-tag">🥾 Hiking Spots</span>
+  <h2>Trails we actually recommend</h2>
+  <p>You don&rsquo;t have to drive deep into the Valley for a good trail. Here are a few favorites at different effort levels, all within range of the South Entrance:</p>
+  <div class="bg-trailcard">
+    <h4>Grizzly Giant &amp; Mariposa Grove Loop <span class="lvl">Easy</span></h4>
+    <p>A gentle paved and packed-dirt loop through the sequoias, 1&ndash;2 miles depending on which loop you take. Great for all ages, and the closest big-tree payoff to our homes.</p>
+  </div>
+  <div class="bg-trailcard">
+    <h4>Wawona Meadow Loop <span class="lvl">Easy</span></h4>
+    <p>A flat, quiet 3.5-mile loop around a historic meadow near Wawona &mdash; good for an early morning walk or a stretch-your-legs stop with less crowding than the Valley.</p>
+  </div>
+  <div class="bg-trailcard">
+    <h4>Chilnualna Falls <span class="lvl">Moderate&ndash;Strenuous</span></h4>
+    <p>About 8 miles round trip with real elevation gain, ending at a series of cascading falls. One of the best workouts near the South Entrance, best tackled with an early start and plenty of water.</p>
+  </div>
+  <div class="bg-trailcard">
+    <h4>Yosemite Valley classics <span class="lvl">Varies</span></h4>
+    <p>Lower Yosemite Fall (easy, paved), Mist Trail to Vernal Fall (strenuous, often slick with spray), and the Four Mile Trail to Glacier Point (strenuous, big views) are all roughly an hour&rsquo;s drive in. Check trail and shuttle status before you commit to a Valley day.</p>
+  </div>
+  <p class="dim">Trail conditions, water crossings, and closures change with the season &mdash; always check current status before heading out on anything beyond the easy loops.</p>
+  <a class="bg-link" href="https://www.nps.gov/yose/planyourvisit/trailheads.htm" target="_blank" rel="noopener">nps.gov/yose &mdash; trail status &amp; trailheads →</a>
+</section>
+
+<section class="bg-section" id="packing">
+  <span class="bg-tag">🎒 What to Pack</span>
+  <h2>The hiking &amp; day-trip checklist</h2>
+  <div class="bg-photo" style="background-image:url('https://images.unsplash.com/photo-1586022045497-31fcf76fa6cc?auto=format&amp;fit=crop&amp;w=900&amp;q=80')"></div>
+  <p>Our homes have you covered on the basics &mdash; but here&rsquo;s what to bring along for a day in the park:</p>
+  <ul class="bg-list">
+    <li><span class="ic">💧</span><span>More water than you think you need &mdash; at least 1 liter per person per 2 hours on trail, more in summer heat.</span></li>
+    <li><span class="ic">🥾</span><span>Broken-in hiking shoes or boots with real tread, not sandals or flat-soled sneakers.</span></li>
+    <li><span class="ic">🧥</span><span>Layers &mdash; Sierra mornings run cold even in summer, and afternoon weather can turn fast at elevation.</span></li>
+    <li><span class="ic">🧢</span><span>Sun protection: hat, sunglasses, and sunscreen. The elevation means stronger UV than you&rsquo;d expect.</span></li>
+    <li><span class="ic">🗺️</span><span>An offline map or downloaded trail map &mdash; cell service disappears fast once you&rsquo;re past the entrance stations.</span></li>
+    <li><span class="ic">🍎</span><span>Snacks with real calories, plus a trash bag to pack everything back out.</span></li>
+    <li><span class="ic">🩹</span><span>A basic first-aid kit and any personal medication you might need.</span></li>
+    <li><span class="ic">🔋</span><span>A portable charger &mdash; you&rsquo;ll take more photos than you expect.</span></li>
+    <li><span class="ic">🎫</span><span>Your park pass or entrance reservation confirmation, saved offline in case signal is weak at the gate.</span></li>
+  </ul>
+</section>
+
+<section class="bg-section" id="snow">
+  <span class="bg-tag">❄️ Snow Season</span>
+  <h2>Driving up in winter</h2>
+  <div class="bg-photo" style="background-image:url('https://images.unsplash.com/photo-1504432148082-46caf595add3?auto=format&amp;fit=crop&amp;w=900&amp;q=80')"></div>
+  <p>Winter in the Sierra foothills is genuinely beautiful &mdash; snow-dusted pines, a quieter park, and our hot tubs get a lot more use. It also means real mountain driving conditions from roughly November through April.</p>
+  <div class="bg-callout warn">
+    <h4>⚠️ Chain up before you need to</h4>
+    <p>Highway 41 can require tire chains with little notice during storms, even if the roads near our homes look clear. Carry chains (and know how to put them on) anytime you&rsquo;re traveling in winter, and keep an emergency kit &mdash; blanket, water, snacks, flashlight &mdash; in the car.</p>
+    <p>Check live road and chain-control status before you drive: <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">Caltrans QuickMap</a> and <a href="https://www.nps.gov/yose/planyourvisit/conditions.htm" target="_blank" rel="noopener">Yosemite road conditions</a>.</p>
+  </div>
+  <p class="dim">Our homes sit well below the heaviest snow zones, so access to the properties themselves is rarely an issue &mdash; it&rsquo;s the drive further up toward the park entrance that calls for caution.</p>
+</section>
+
+<section class="bg-section" id="wildlife">
+  <span class="bg-tag">🐻 Wildlife</span>
+  <h2>Sharing the neighborhood</h2>
+  <div class="bg-grid2">
+    <div class="bg-photo" style="background-image:url('https://images.unsplash.com/photo-1654714487081-6b76a4b747d7?auto=format&amp;fit=crop&amp;w=600&amp;q=80')"></div>
+    <div class="bg-photo" style="background-image:url('https://images.unsplash.com/photo-1752668038156-643c7f5773fe?auto=format&amp;fit=crop&amp;w=600&amp;q=80')"></div>
+  </div>
+  <p>Black bears and deer are part of everyday life out here, and seeing one from a respectful distance is one of the best parts of the trip. A few habits keep everyone &mdash; you included &mdash; safe:</p>
+  <ul class="bg-list">
+    <li><span class="ic">🚮</span><span>Never leave food, trash, or scented items (even toothpaste) in your car or outside &mdash; bears learn fast and remember.</span></li>
+    <li><span class="ic">📏</span><span>Keep a respectful distance from any wildlife you spot, bears and deer included. Never approach or feed them.</span></li>
+    <li><span class="ic">🔊</span><span>If a bear wanders near the property, make noise and give it space to move on &mdash; don&rsquo;t run, and don&rsquo;t corner it.</span></li>
+    <li><span class="ic">🚗</span><span>Watch for deer on the roads at dawn and dusk, especially along Highway 41 &mdash; they move fast and unpredictably.</span></li>
+  </ul>
+  <p class="dim">Full details on food storage and bear safety at our homes are in your check-in guide &mdash; this is just the short version.</p>
+</section>
+
+<section class="bg-section" id="planning">
+  <span class="bg-tag">🗺️ Planning Your Trip</span>
+  <h2>When to come, and how far ahead to book</h2>
+  <p><strong>Summer (June&ndash;August)</strong> is peak season &mdash; warm lake days, full Valley access, and the busiest crowds. <strong>Fall (September&ndash;October)</strong> is our favorite: fewer people, crisp air, and the sequoias and meadows at their most photogenic. <strong>Winter (November&ndash;April)</strong> brings snow, quiet trails, and long hot-tub nights, with the chain-control caveats above. <strong>Spring (April&ndash;May)</strong> means waterfalls at their fullest from snowmelt, with occasional lingering road restrictions higher in the park.</p>
+  <p>Weekends and holiday weeks book out months ahead, especially in summer and around major holidays. If you have flexible dates, a weekday stay almost always means easier trail parking and a better shot at Mariposa Grove reservations.</p>
+  <div class="bg-callout">
+    <h4>🌦️ Checking the forecast</h4>
+    <p>Mountain weather shifts quickly and we&rsquo;d rather send you to a live source than guess. The <a href="https://forecast.weather.gov/MapClick.php?lat=37.5&lon=-119.6" target="_blank" rel="noopener">National Weather Service forecast for the Yosemite area</a> is the one we check ourselves.</p>
+  </div>
+  <p>Not sure which of our three homes fits your group? <a class="bg-link" href="/compare">Compare all three side by side →</a> or <a class="bg-link" href="/contact">ask us directly</a> and we&rsquo;ll point you to the right one.</p>
+</section>
+
+<div class="bg-divider"><hr></div>
+
+<div class="bg-stays">
+  <div class="bg-stays-head">
+    <h2>Ready to make it real?</h2>
+    <p>Three private homes, all a few minutes from everything above.</p>
+  </div>
+  <div class="bg-stays-grid">
+    <a href="/sunset-terrace" class="bg-stay">
+      <div class="bg-stay-photo" style="background-image:url('https://assets.hospitable.com/property_images/1894136/Sdvb8LXgUxAgy0QnDcaLP2Ap75saw1xBjWEIGjPZ.jpg')"></div>
+      <div class="bg-stay-body">
+        <h3>🌇 Sunset Terrace</h3>
+        <p>Coarsegold, CA &middot; hot tub, fire table, home theater</p>
+        <span class="bg-stay-cta">View property &rarr;</span>
+      </div>
+    </a>
+    <a href="/woodustay" class="bg-stay">
+      <div class="bg-stay-photo" style="background-image:url('https://assets.hospitable.com/property_images/1894138/BwIjQVjAuaSyAGs3uRdsVGpuHKTDsb1Snzj4sBGq.jpg')"></div>
+      <div class="bg-stay-body">
+        <h3>🌲 WoodUStay</h3>
+        <p>Coarsegold, CA &middot; movie room, deck, close to town</p>
+        <span class="bg-stay-cta">View property &rarr;</span>
+      </div>
+    </a>
+    <a href="/casa-rio" class="bg-stay">
+      <div class="bg-stay-photo" style="background-image:url('https://assets.hospitable.com/property_images/1925634/oRAZgd9hGAYEbLCRpFZrqjC0YdNUPg8KSMnL77fY.jpg')"></div>
+      <div class="bg-stay-body">
+        <h3>🏞️ Casa Rio</h3>
+        <p>Oakhurst, CA &middot; waterfall views, hillside hot tub</p>
+        <span class="bg-stay-cta">View property &rarr;</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="bg-cta">
+  <p>Check live availability and book direct &mdash; no platform fees.</p>
+  <a href="/search">Check availability</a>
+</div>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Inn<span>Yosemite</span></div>
+        <p class="foot-desc">Three private retreats near Yosemite&rsquo;s South Entrance &mdash; booked straight with your host, no platform in between.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/#homes">Our Homes</a>
+          <a href="/compare">Compare</a>
+          <a href="/search">Book Direct</a>
+          <a href="/getting-here">Getting Here</a>
+          <a href="/reviews">Reviews</a>
+        </div>
+        <div class="foot-col">
+          <h4>More</h4>
+          <a href="/blog">Blog</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h4>Follow</h4>
+          <div class="foot-social">
+            <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 InnYosemite. Hosted directly by Hari.</span>
+      <span>Booking secured by Hospitable</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var panel = document.getElementById('navMobile');
+  if(!toggle || !panel) return;
+  function closeMenu(){
+    panel.classList.remove('is-open');
+    toggle.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu(){
+    panel.classList.add('is-open');
+    toggle.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+  toggle.addEventListener('click', function(){
+    if(panel.classList.contains('is-open')) closeMenu(); else openMenu();
+  });
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeMenu();
+  });
+})();
+</script>

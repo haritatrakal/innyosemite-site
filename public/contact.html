@@ -1,0 +1,297 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — InnYosemite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-alt:#F7F6F3; --text:#16181A; --text-dim:#6B6F76;
+  --line: rgba(22,24,26,0.09); --accent:#B5691F; --accent-ink:#FFFFFF; --surface:#FFFFFF;
+  color-scheme: light;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Inter",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+.wrap{ max-width:1240px; margin-inline:auto; padding-inline:24px; }
+@media (min-width:760px){ .wrap{ padding-inline:48px; } }
+
+/* ---------- nav (shared) ---------- */
+.nav{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.nav-inner{ max-width:1240px; margin-inline:auto; padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+@media (min-width:760px){ .nav-inner{ padding:22px 48px; } }
+.brand{ font-size:16px; font-weight:600; letter-spacing:-0.01em; }
+.brand span{ color:var(--accent); font-weight:600; }
+.nav-links{ display:none; gap:32px; font-size:14px; color:var(--text-dim); }
+@media (min-width:860px){ .nav-links{ display:flex; } }
+.nav-links a{ color:inherit; text-decoration:none; }
+.nav-links a:hover{ color:var(--text); }
+.nav-cta{ font-size:13.5px; font-weight:500; padding:10px 20px; border-radius:100px; background:var(--text); color:#fff; text-decoration:none; white-space:nowrap; }
+.nav-cta:hover{ background:var(--accent); }
+.nav-right{ display:flex; align-items:center; gap:18px; }
+.nav-social{ display:none; align-items:center; gap:14px; }
+@media (min-width:860px){ .nav-social{ display:flex; } }
+.nav-social a{ color:var(--text-dim); display:flex; }
+.nav-social a:hover{ color:var(--accent); }
+.nav-social svg{ width:17px; height:17px; }
+
+.nav-toggle{ display:flex; align-items:center; justify-content:center; width:38px; height:38px; border:none; background:transparent; cursor:pointer; color:var(--text); padding:0; flex:none; }
+@media (min-width:860px){ .nav-toggle{ display:none; } }
+.nav-toggle svg{ width:22px; height:22px; }
+.nav-toggle .icon-close{ display:none; }
+.nav-toggle.is-open .icon-menu{ display:none; }
+.nav-toggle.is-open .icon-close{ display:block; }
+.nav-mobile{ display:none; flex-direction:column; background:var(--surface); border-bottom:1px solid var(--line); padding:4px 24px 14px; }
+@media (min-width:760px){ .nav-mobile{ padding:4px 48px 18px; } }
+.nav-mobile.is-open{ display:flex; }
+@media (min-width:860px){ .nav-mobile{ display:none !important; } }
+.nav-mobile a{ padding:13px 2px; font-size:15px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--line); }
+.nav-mobile a:last-child{ border-bottom:none; }
+.nav-mobile a:hover{ color:var(--accent); }
+
+/* ---------- footer ---------- */
+.site-footer{ background:var(--bg-alt); border-top:1px solid var(--line); padding:72px 24px 28px; }
+@media (min-width:760px){ .site-footer{ padding:88px 48px 32px; } }
+.foot-inner{ max-width:1240px; margin-inline:auto; }
+.foot-grid{ display:flex; flex-direction:column; gap:48px; padding-bottom:48px; border-bottom:1px solid var(--line); }
+@media (min-width:760px){ .foot-grid{ flex-direction:row; justify-content:space-between; gap:24px; } }
+.foot-brand{ font-size:17px; font-weight:600; letter-spacing:-0.01em; margin-bottom:14px; }
+.foot-brand span{ color:var(--accent); }
+.foot-desc{ font-size:14px; line-height:1.6; color:var(--text-dim); max-width:32ch; margin:0; }
+.foot-cols{ display:flex; gap:56px; flex-wrap:wrap; }
+.foot-col h4{ font-size:12px; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.04em; margin:0 0 16px; }
+.foot-col{ display:flex; flex-direction:column; gap:11px; }
+.foot-col a{ font-size:14px; color:var(--text); text-decoration:none; }
+.foot-col a:hover{ color:var(--accent); }
+.foot-social{ display:flex; gap:14px; }
+.foot-social a{ color:var(--text); display:flex; }
+.foot-social a:hover{ color:var(--accent); }
+.foot-social svg{ width:18px; height:18px; }
+.foot-bottom{ display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; padding-top:24px; font-size:12.5px; color:var(--text-dim); }
+
+/* ---------- contact ---------- */
+.ct-head{ max-width:1240px; margin-inline:auto; padding:56px 24px 8px; text-align:center; }
+@media (min-width:760px){ .ct-head{ padding:72px 48px 8px; } }
+.ct-head h1{ font-weight:300; font-size:clamp(28px,4vw,42px); letter-spacing:-0.015em; margin:0 0 10px; }
+.ct-head p{ margin:0 auto; font-size:15.5px; color:var(--text-dim); max-width:56ch; line-height:1.6; }
+
+.ct-cards{ max-width:1000px; margin-inline:auto; padding:40px 24px 8px; display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+@media (max-width:700px){ .ct-cards{ grid-template-columns:1fr; } }
+@media (min-width:760px){ .ct-cards{ padding:44px 48px 8px; } }
+.ct-card{ border:1px solid var(--line); border-radius:14px; padding:30px 26px; text-align:center; text-decoration:none; color:inherit; transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
+.ct-card:hover{ box-shadow:0 10px 28px rgba(22,24,26,0.09); transform:translateY(-2px); border-color:var(--accent); }
+.ct-card .ct-ic{ font-size:28px; margin-bottom:12px; display:block; }
+.ct-card h3{ margin:0 0 6px; font-size:16.5px; font-weight:600; }
+.ct-card .ct-val{ margin:0 0 6px; font-size:16px; font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums; }
+.ct-card p{ margin:0; font-size:13.5px; color:var(--text-dim); }
+
+.ct-form-section{ max-width:760px; margin-inline:auto; padding:64px 24px 8px; }
+@media (min-width:760px){ .ct-form-section{ padding:80px 48px 8px; } }
+.ct-form-section h2{ font-weight:500; font-size:24px; letter-spacing:-0.01em; margin:0 0 8px; text-align:center; }
+.ct-form-note{ margin:0 0 32px; font-size:14px; color:var(--text-dim); text-align:center; }
+.ct-form{ display:flex; flex-direction:column; gap:18px; border:1px solid var(--line); border-radius:16px; padding:32px; background:var(--bg-alt); }
+@media (min-width:600px){ .ct-form{ padding:40px; } }
+.ct-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:540px){ .ct-row{ grid-template-columns:1fr; } }
+.ct-field{ display:flex; flex-direction:column; gap:6px; }
+.ct-field label{ font-size:12.5px; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.03em; }
+.ct-field input, .ct-field select, .ct-field textarea{
+  font-family:inherit; font-size:15px; color:var(--text); background:#fff;
+  border:1px solid var(--line); border-radius:9px; padding:12px 14px; outline:none;
+}
+.ct-field input:focus, .ct-field select:focus, .ct-field textarea:focus{ border-color:var(--accent); }
+.ct-field textarea{ resize:vertical; min-height:120px; font-family:inherit; }
+.ct-submit{ margin-top:6px; align-self:flex-start; font-size:14.5px; font-weight:500; padding:13px 30px; border-radius:100px; background:var(--text); color:#fff; border:none; cursor:pointer; }
+.ct-submit:hover{ background:var(--accent); }
+.ct-success{ display:none; margin-top:4px; font-size:13.5px; color:var(--accent); font-weight:500; }
+.ct-success.is-visible{ display:block; }
+
+.ct-cta{ max-width:1240px; margin-inline:auto; padding:72px 24px 90px; text-align:center; }
+@media (min-width:760px){ .ct-cta{ padding:80px 48px 104px; } }
+.ct-cta h2{ font-weight:300; font-size:clamp(22px,3vw,30px); letter-spacing:-0.01em; margin:0 0 14px; }
+.ct-cta p{ margin:0 0 22px; font-size:15px; color:var(--text-dim); }
+.ct-cta a{ display:inline-block; font-size:14px; font-weight:500; padding:13px 28px; border-radius:100px; background:var(--text); color:#fff; text-decoration:none; }
+.ct-cta a:hover{ background:var(--accent); }
+</style>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" style="text-decoration:none;color:inherit;"><div class="brand">Inn<span>Yosemite</span></div></a>
+    <div class="nav-links">
+      <a href="/#homes">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div class="nav-social">
+        <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+      </div>
+      <a href="/" class="nav-cta">Our Homes</a>
+    </div>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+      <a href="/#homes">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </div>
+</nav>
+
+<div class="ct-head">
+  <h1>📬 Get in touch</h1>
+  <p>Questions about a stay, a special request, or help picking between our three homes &mdash; we&rsquo;re a small, direct-booking operation and you&rsquo;ll hear back from a real person, not a call center.</p>
+</div>
+
+<div class="ct-cards">
+  <a href="tel:+15593323263" class="ct-card">
+    <span class="ct-ic">📞</span>
+    <h3>Call or text</h3>
+    <p class="ct-val">(559) 332-3263</p>
+    <p>Fastest way to reach us for same-day questions.</p>
+  </a>
+  <a href="mailto:support@innyosemite.com" class="ct-card">
+    <span class="ct-ic">✉️</span>
+    <h3>Email</h3>
+    <p class="ct-val">support@innyosemite.com</p>
+    <p>Best for detailed requests &mdash; we reply within a day.</p>
+  </a>
+</div>
+
+<div class="ct-form-section">
+  <h2>💬 Send us a message</h2>
+  <p class="ct-form-note">Fill this out and it&rsquo;ll open a pre-filled email in your mail app, ready to send to support@innyosemite.com.</p>
+  <form class="ct-form" id="contactForm">
+    <div class="ct-row">
+      <div class="ct-field">
+        <label for="ctName">Name</label>
+        <input type="text" id="ctName" required>
+      </div>
+      <div class="ct-field">
+        <label for="ctEmail">Email</label>
+        <input type="email" id="ctEmail" required>
+      </div>
+    </div>
+    <div class="ct-field">
+      <label for="ctProperty">Which home are you interested in?</label>
+      <select id="ctProperty">
+        <option value="Not sure yet">Not sure yet &mdash; help me pick</option>
+        <option value="Sunset Terrace">Sunset Terrace</option>
+        <option value="WoodUStay">WoodUStay</option>
+        <option value="Casa Rio">Casa Rio</option>
+      </select>
+    </div>
+    <div class="ct-field">
+      <label for="ctMessage">Message</label>
+      <textarea id="ctMessage" required placeholder="Dates, group size, questions&hellip;"></textarea>
+    </div>
+    <button type="submit" class="ct-submit">Open email to send &rarr;</button>
+    <p class="ct-success" id="ctSuccess">Opening your email app&hellip; if nothing happens, email us directly at support@innyosemite.com.</p>
+  </form>
+</div>
+
+<div class="ct-cta">
+  <h2>🌟 Prefer to just book?</h2>
+  <p>Check live availability and pricing across all three homes &mdash; no platform fees, booked straight with your host.</p>
+  <a href="/search">Check availability</a>
+</div>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Inn<span>Yosemite</span></div>
+        <p class="foot-desc">Three private retreats near Yosemite&rsquo;s South Entrance &mdash; booked straight with your host, no platform in between.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/#homes">Our Homes</a>
+          <a href="/compare">Compare</a>
+          <a href="/search">Book Direct</a>
+          <a href="/getting-here">Getting Here</a>
+          <a href="/reviews">Reviews</a>
+        </div>
+        <div class="foot-col">
+          <h4>More</h4>
+          <a href="/blog">Blog</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h4>Follow</h4>
+          <div class="foot-social">
+            <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 InnYosemite. Hosted directly by Hari.</span>
+      <span>Booking secured by Hospitable</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var panel = document.getElementById('navMobile');
+  if(!toggle || !panel) return;
+  function closeMenu(){
+    panel.classList.remove('is-open');
+    toggle.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu(){
+    panel.classList.add('is-open');
+    toggle.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+  toggle.addEventListener('click', function(){
+    if(panel.classList.contains('is-open')) closeMenu(); else openMenu();
+  });
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeMenu();
+  });
+})();
+
+(function(){
+  var form = document.getElementById('contactForm');
+  var success = document.getElementById('ctSuccess');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('ctName').value.trim();
+    var email = document.getElementById('ctEmail').value.trim();
+    var property = document.getElementById('ctProperty').value;
+    var message = document.getElementById('ctMessage').value.trim();
+    var subject = 'Inquiry from ' + name + ' — ' + property;
+    var body = 'Name: ' + name + '\n' +
+               'Email: ' + email + '\n' +
+               'Property: ' + property + '\n\n' +
+               message;
+    var mailto = 'mailto:support@innyosemite.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    window.location.href = mailto;
+    success.classList.add('is-visible');
+  });
+})();
+</script>

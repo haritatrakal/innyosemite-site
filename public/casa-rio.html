@@ -1,0 +1,665 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Rio — InnYosemite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-alt:#F7F6F3; --text:#16181A; --text-dim:#6B6F76;
+  --line: rgba(22,24,26,0.09); --accent:#B5691F; --accent-ink:#FFFFFF; --surface:#FFFFFF;
+  color-scheme: light;
+}
+*{box-sizing:border-box;}
+body{ margin:0; background:var(--bg); color:var(--text); font-family:"Inter",system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
+img{max-width:100%; display:block;}
+.wrap{ max-width:1240px; margin-inline:auto; padding-inline:24px; }
+@media (min-width:760px){ .wrap{ padding-inline:48px; } }
+
+.note{ padding:18px 24px; background:var(--bg-alt); border-bottom:1px solid var(--line); }
+.note p{ margin:0; max-width:900px; font-size:13.5px; color:var(--text-dim); line-height:1.6; }
+.note b{ color:var(--text); }
+
+/* ---------- nav (shared) ---------- */
+.nav{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.nav-inner{ position:relative; max-width:1240px; margin-inline:auto; padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+@media (min-width:760px){ .nav-inner{ padding:22px 48px; } }
+.brand{ font-size:16px; font-weight:600; letter-spacing:-0.01em; }
+.brand span{ color:var(--accent); font-weight:600; }
+.nav-links{ display:none; gap:32px; font-size:14px; color:var(--text-dim); }
+@media (min-width:860px){ .nav-links{ display:flex; } }
+.nav-links a{ color:inherit; text-decoration:none; }
+.nav-links a:hover{ color:var(--text); }
+.nav-cta{ font-size:13.5px; font-weight:500; padding:10px 20px; border-radius:100px; background:var(--text); color:#fff; text-decoration:none; white-space:nowrap; }
+.nav-cta:hover{ background:var(--accent); }
+.nav-right{ display:flex; align-items:center; gap:18px; }
+.nav-social{ display:none; align-items:center; gap:14px; }
+@media (min-width:860px){ .nav-social{ display:flex; } }
+.nav-social a{ color:var(--text-dim); display:flex; }
+.nav-social a:hover{ color:var(--accent); }
+.nav-social svg{ width:17px; height:17px; }
+
+.nav-toggle{ display:flex; align-items:center; justify-content:center; width:38px; height:38px; border:none; background:transparent; cursor:pointer; color:var(--text); padding:0; flex:none; }
+@media (min-width:860px){ .nav-toggle{ display:none; } }
+.nav-toggle svg{ width:22px; height:22px; }
+.nav-toggle .icon-close{ display:none; }
+.nav-toggle.is-open .icon-menu{ display:none; }
+.nav-toggle.is-open .icon-close{ display:block; }
+.nav-mobile{ display:none; flex-direction:column; background:var(--surface); border-bottom:1px solid var(--line); padding:4px 24px 14px; }
+@media (min-width:760px){ .nav-mobile{ padding:4px 48px 18px; } }
+.nav-mobile.is-open{ display:flex; }
+@media (min-width:860px){ .nav-mobile{ display:none !important; } }
+.nav-mobile a{ padding:13px 2px; font-size:15px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--line); }
+.nav-mobile a:last-child{ border-bottom:none; }
+.nav-mobile a:hover{ color:var(--accent); }
+
+
+/* ---------- breadcrumb ---------- */
+.crumb{ padding:20px 24px 0; max-width:1240px; margin-inline:auto; font-size:13px; color:var(--text-dim); }
+@media (min-width:760px){ .crumb{ padding:28px 48px 0; } }
+.crumb a{ color:inherit; text-decoration:none; }
+.crumb a:hover{ color:var(--text); }
+
+/* ---------- floating / sticky search bar ---------- */
+.searchbar{
+  display:flex; align-items:stretch; text-decoration:none;
+  background:rgba(255,255,255,0.97); border-radius:100px; padding:5px; max-width:600px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.22); flex-wrap:wrap; gap:0;
+}
+.searchbar .field{ flex:1; min-width:90px; padding:15px 24px; border-right:1px solid rgba(22,24,26,0.08); display:flex; align-items:center; font-size:13.5px; font-weight:500; color:var(--text); }
+.searchbar .field:last-of-type{ border-right:none; }
+.searchbar .go{
+  border:none; border-radius:100px; background:var(--text); color:#fff;
+  font-size:13.5px; font-weight:500; padding:0 30px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.nav-links, .nav-social, .nav-cta{ transition:opacity .18s ease; }
+.nav-dock{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:100%; max-width:520px; padding:0 16px;
+  opacity:0; pointer-events:none;
+  transition:opacity .22s ease;
+}
+.nav-inner.is-docked .nav-links,
+.nav-inner.is-docked .nav-social,
+.nav-inner.is-docked .nav-cta{ opacity:0; pointer-events:none; }
+.nav-inner.is-docked .nav-dock{ opacity:1; pointer-events:auto; }
+@media (max-width:859px){ .nav-dock{ display:none !important; } }
+
+/* ---------- property hero ---------- */
+.p-hero{ padding:20px 24px 0; max-width:1240px; margin-inline:auto; }
+@media (min-width:760px){ .p-hero{ padding:20px 48px 0; } }
+.p-hero .loc{ font-size:13.5px; color:var(--accent); font-weight:500; margin-bottom:10px; }
+.p-hero h1{ font-weight:300; font-size:clamp(32px,5vw,56px); letter-spacing:-0.02em; margin:0 0 20px; line-height:1.04; }
+.p-hero-top{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:24px; }
+.p-stats{ display:flex; flex-wrap:wrap; gap:22px; font-size:14.5px; color:var(--text-dim); }
+.p-stats span{ display:inline-flex; align-items:center; gap:7px; }
+.p-stats b{ color:var(--text); font-weight:500; }
+.p-cta{ font-size:13.5px; font-weight:500; padding:13px 28px; border-radius:100px; background:var(--text); color:#fff; text-decoration:none; white-space:nowrap; flex-shrink:0; }
+.p-cta:hover{ background:var(--accent); }
+
+/* ---------- gallery ---------- */
+.gallery{ display:grid; grid-template-columns:1.6fr 1fr; grid-template-rows:1fr 1fr; gap:8px; border-radius:6px; overflow:hidden; max-height:480px; }
+.gallery img{ width:100%; height:100%; object-fit:cover; }
+.gallery a{ display:block; overflow:hidden; position:relative; }
+.gallery a:first-child{ grid-row:1/3; }
+@media (max-width:760px){
+  .gallery{ grid-template-columns:1fr; grid-template-rows:220px 160px 160px; max-height:none; }
+  .gallery a:first-child{ grid-row:auto; }
+}
+.all-photos{ display:inline-block; margin-top:14px; font-size:13.5px; font-weight:500; color:var(--accent); text-decoration:none; }
+.all-photos:hover{ text-decoration:underline; }
+
+/* ---------- photo modal + lightbox ---------- */
+.photo-modal{ position:fixed; inset:0; background:rgba(12,12,12,0.97); z-index:200; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.photo-modal[hidden]{ display:none; }
+.photo-modal-head{ position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 24px; background:rgba(12,12,12,0.97); z-index:2; border-bottom:1px solid rgba(255,255,255,0.08); }
+@media (min-width:760px){ .photo-modal-head{ padding:20px 48px; } }
+.photo-modal-head h2{ color:#fff; font-size:15.5px; font-weight:500; letter-spacing:-0.01em; margin:0; }
+.photo-modal-close{ background:rgba(255,255,255,0.08); border:none; color:#fff; font-size:20px; line-height:1; cursor:pointer; padding:0; width:36px; height:36px; border-radius:100px; flex:none; }
+.photo-modal-close:hover{ background:rgba(255,255,255,0.18); }
+.photo-modal-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; padding:20px 24px 56px; max-width:1240px; margin-inline:auto; }
+@media (min-width:760px){ .photo-modal-grid{ padding:24px 48px 72px; } }
+.photo-modal-grid img{ width:100%; height:190px; object-fit:cover; border-radius:8px; cursor:pointer; display:block; background:#1a1a1a; }
+.lightbox{ position:fixed; inset:0; background:rgba(5,5,5,0.94); z-index:300; display:flex; flex-direction:column; }
+.lightbox[hidden]{ display:none; }
+.lightbox-main{ position:relative; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; touch-action:pan-y; }
+.lightbox-main img{ max-width:88vw; max-height:78vh; object-fit:contain; border-radius:4px; user-select:none; -webkit-user-drag:none; -webkit-touch-callout:none; }
+.lightbox-close{ position:absolute; top:18px; right:18px; width:40px; height:40px; background:rgba(255,255,255,0.1); border:none; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; border-radius:100px; font-size:20px; z-index:2; }
+.lightbox-prev, .lightbox-next{ position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; background:rgba(255,255,255,0.1); border:none; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; border-radius:100px; font-size:20px; }
+.lightbox-prev{ left:12px; }
+.lightbox-next{ right:12px; }
+@media (min-width:760px){ .lightbox-prev{ left:24px; } .lightbox-next{ right:24px; } }
+.lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover{ background:rgba(255,255,255,0.22); }
+.lightbox-counter{ position:absolute; bottom:14px; left:50%; transform:translateX(-50%); color:#fff; font-size:12.5px; background:rgba(255,255,255,0.12); padding:6px 16px; border-radius:100px; letter-spacing:0.01em; }
+.lightbox-strip{ flex:none; display:flex; gap:8px; overflow-x:auto; padding:12px 16px; background:rgba(255,255,255,0.04); border-top:1px solid rgba(255,255,255,0.08); -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.lightbox-strip::-webkit-scrollbar{ display:none; }
+.lightbox-strip img{ flex:none; width:60px; height:44px; object-fit:cover; border-radius:6px; opacity:0.4; cursor:pointer; border:2px solid transparent; transition:opacity .15s ease, border-color .15s ease; }
+.lightbox-strip img:hover{ opacity:0.75; }
+.lightbox-strip img.is-current{ opacity:1; border-color:#fff; }
+@media (min-width:760px){ .lightbox-strip{ padding:14px 24px; } .lightbox-strip img{ width:76px; height:56px; } }
+.gallery a, .all-photos{ cursor:pointer; }
+
+
+/* ---------- body layout ---------- */
+.p-body{ max-width:1240px; margin-inline:auto; padding:56px 24px 0; display:grid; grid-template-columns:1.6fr 1fr; gap:64px; }
+@media (min-width:760px){ .p-body{ padding:72px 48px 0; } }
+@media (max-width:900px){ .p-body{ grid-template-columns:1fr; gap:48px; } }
+.p-main section{ margin-bottom:40px; }
+.p-main h2{ font-weight:500; font-size:22px; letter-spacing:-0.01em; margin:0 0 16px; }
+.p-main p.desc{ font-size:15.5px; line-height:1.7; color:var(--text); white-space:pre-line; }
+.p-main p.desc.clamped{ max-height:8.5em; overflow:hidden; mask-image:linear-gradient(180deg,#000 70%,transparent); -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent); }
+.read-more{ margin-top:12px; display:inline-block; font-size:13.5px; font-weight:500; color:var(--accent); text-decoration:none; cursor:pointer; background:none; border:none; padding:0; font-family:inherit; }
+
+/* highlights */
+.highlights{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+@media (min-width:500px){ .highlights{ grid-template-columns:repeat(3,1fr); } }
+.hl-item{ display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text); padding:12px 4px; }
+.hl-item .hl-emoji{ font-size:18px; line-height:1; flex-shrink:0; width:19px; text-align:center; }
+
+/* sleeping layout */
+.sleep-grid{ display:flex; flex-direction:column; gap:22px; }
+
+/* ---------- other homes cross-links ---------- */
+.other-homes{ padding-bottom:64px; }
+.other-homes h2{ font-weight:500; font-size:22px; letter-spacing:-0.01em; margin:0 0 20px; }
+.other-homes-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+@media (max-width:600px){ .other-homes-grid{ grid-template-columns:1fr; } }
+.oh-card{ display:block; border:1px solid var(--line); border-radius:10px; padding:22px 24px; text-decoration:none; color:inherit; transition:border-color .15s ease; }
+.oh-card:hover{ border-color:var(--accent); }
+.oh-card h3{ margin:0 0 6px; font-size:18px; font-weight:600; letter-spacing:-0.01em; }
+.oh-card .oh-stats{ font-size:13.5px; color:var(--text-dim); margin-bottom:12px; }
+.oh-card .oh-go{ font-size:13.5px; color:var(--accent); font-weight:500; }
+
+.sleep-house{ border:1px solid var(--line); border-radius:8px; padding:20px 22px; }
+.sleep-house h3{ font-size:14px; font-weight:600; margin:0 0 12px; }
+.sleep-house ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; }
+.sleep-house li{ font-size:14.5px; color:var(--text-dim); display:flex; justify-content:space-between; gap:12px; }
+.sleep-house li span.room{ color:var(--text); }
+
+/* amenities */
+.amenities-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+@media (max-width:700px){ .amenities-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:420px){ .amenities-grid{ grid-template-columns:1fr; } }
+.am-col{ border:1px solid var(--line); border-radius:8px; padding:18px 20px; }
+.am-col h4{ font-size:13px; font-weight:600; margin:0 0 12px; color:var(--text); display:flex; align-items:center; gap:7px; }
+.am-col ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+.am-col li{ font-size:13.5px; color:var(--text-dim); }
+
+/* rules */
+.rules-list{ display:flex; flex-direction:column; gap:14px; }
+.rule-row{ display:flex; gap:14px; font-size:14.5px; line-height:1.55; padding:14px 0; border-bottom:1px solid var(--line); }
+.rule-row:last-child{ border-bottom:none; }
+.rule-row b{ flex-shrink:0; width:9.5em; color:var(--text); font-weight:500; }
+.rule-row span{ color:var(--text-dim); }
+
+/* nearby */
+.nearby-list{ display:flex; flex-direction:column; gap:12px; }
+.nearby-item{ display:flex; gap:12px; font-size:14.5px; line-height:1.5; }
+.nearby-item .dist{ flex-shrink:0; width:5em; color:var(--accent); font-weight:500; font-size:13px; }
+.nearby-item span.d{ color:var(--text-dim); }
+
+/* reviews */
+.p-reviews{ display:flex; flex-direction:column; gap:20px; }
+.p-review{ border-top:1px solid var(--line); padding-top:20px; }
+.p-review .stars{ color:var(--accent); font-size:13px; letter-spacing:2px; margin-bottom:8px; }
+.p-review p{ font-size:14.5px; line-height:1.6; margin:0 0 8px; font-style:italic; color:var(--text); }
+.p-review footer{ font-size:12.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.04em; }
+
+/* sidebar booking card */
+.book-card{ border:1px solid var(--line); border-radius:10px; padding:26px; position:sticky; top:96px; height:fit-content; }
+.book-card .rate{ font-size:14.5px; color:var(--text-dim); margin-bottom:18px; }
+.book-card .rate b{ color:var(--text); font-size:19px; font-weight:600; }
+.book-card .p-cta{ display:block; text-align:center; width:100%; padding:15px; margin-bottom:12px; }
+.book-card .note-line{ font-size:12.5px; color:var(--text-dim); text-align:center; line-height:1.5; }
+.book-card .booking-widget{ margin-bottom:12px; }
+
+/* ---------- footer (shared) ---------- */
+.site-footer{ background:var(--bg-alt); border-top:1px solid var(--line); padding:72px 24px 28px; margin-top:80px; }
+@media (min-width:760px){ .site-footer{ padding:88px 48px 32px; } }
+.foot-inner{ max-width:1240px; margin-inline:auto; }
+.foot-grid{ display:flex; flex-direction:column; gap:48px; padding-bottom:48px; border-bottom:1px solid var(--line); }
+@media (min-width:760px){ .foot-grid{ flex-direction:row; justify-content:space-between; gap:24px; } }
+.foot-brand{ font-size:17px; font-weight:600; letter-spacing:-0.01em; margin-bottom:14px; }
+.foot-brand span{ color:var(--accent); }
+.foot-desc{ font-size:14px; line-height:1.6; color:var(--text-dim); max-width:32ch; margin:0; }
+.foot-cols{ display:flex; gap:56px; flex-wrap:wrap; }
+.foot-col h4{ font-size:12px; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.04em; margin:0 0 16px; }
+.foot-col{ display:flex; flex-direction:column; gap:11px; }
+.foot-col a{ font-size:14px; color:var(--text); text-decoration:none; }
+.foot-col a:hover{ color:var(--accent); }
+.foot-social{ display:flex; gap:14px; }
+.foot-social a{ color:var(--text); display:flex; }
+.foot-social a:hover{ color:var(--accent); }
+.foot-social svg{ width:18px; height:18px; }
+.foot-bottom{ display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; padding-top:24px; font-size:12.5px; color:var(--text-dim); }
+</style>
+
+<nav class="nav">
+  <div class="nav-inner" id="navInner">
+    <a href="/" style="text-decoration:none;color:inherit;"><div class="brand">Inn<span>Yosemite</span></div></a>
+    <div class="nav-links">
+      <a href="/">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="nav-dock" id="navDock">
+      <script src="https://hospitable.b-cdn.net/direct-property-search-widget/hospitable-search-widget.prod.js"></script>
+      <hospitable-direct-mps identifier="8118c227-9dc1-4135-8639-78da843a6044" type="custom" results-url="/search"></hospitable-direct-mps>
+    </div>
+    <div class="nav-right">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div class="nav-social">
+        <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+      </div>
+      <a href="/search" class="nav-cta">Check availability</a>
+    </div>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+      <a href="/">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </div>
+</nav>
+
+<div class="crumb"><a href="/">Our Homes</a> &nbsp;/&nbsp; Casa Rio</div>
+
+<div class="p-hero">
+  <div class="p-hero-top">
+    <div>
+      <div class="loc">Oakhurst, CA &middot; Creekside</div>
+      <h1>Casa Rio</h1>
+      <div class="p-stats">
+        <span>👥 <b>10</b> guests</span>
+        <span>🛏️ <b>4</b> bed</span>
+        <span>🛁 <b>2</b> bath</span>
+        <span>🌲 9 acres</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="gallery" id="pageGallery">
+    <a href="#"><img src="https://assets.hospitable.com/property_images/1925634/oRAZgd9hGAYEbLCRpFZrqjC0YdNUPg8KSMnL77fY.jpg" alt="Twilight aerial view of Casa Rio with gazebo and hot tub"></a>
+    <a href="#"><img src="https://assets.hospitable.com/property_images/1925634/ZVrEoWtkeq85z8ov4iUs3gRZIzliqqJM62iu1qPw.jpg" alt="Private hot tub at Casa Rio, evening"></a>
+    <a href="#"><img src="https://assets.hospitable.com/property_images/1925634/QBIA58MlWY248R8zSlVtGYccZI7OngarlszggZ14.jpg" alt="Game room with pool table at Casa Rio"></a>
+  </div>
+  <a href="#" class="all-photos">View all 71 photos &rarr;</a>
+
+  <div class="p-body">
+    <div class="p-main">
+      <section>
+        <h2>Overview</h2>
+        <p class="desc">The first thing guests notice isn&rsquo;t the view &mdash; it&rsquo;s the sound of Lewis Creek flowing beside the property. Casa Rio sits on 9 private acres along the creek, with a hot tub, an ultimate game room (PS5, 85&Prime; TV, ping pong, foosball, darts), and parking for 10+ vehicles. Sleeps 10 across four bedrooms, with the living room&rsquo;s sofa beds stretching that to 12 when a group needs the extra room.</p>
+      </section>
+
+      <section>
+        <h2>Highlights</h2>
+        <div class="highlights">
+          <div class="hl-item"><span class="hl-emoji">♨️</span>Private hot tub</div>
+          <div class="hl-item"><span class="hl-emoji">💧</span>Private creek access</div>
+          <div class="hl-item"><span class="hl-emoji">🌲</span>9 private acres</div>
+          <div class="hl-item"><span class="hl-emoji">🎮</span>PS5 & 85&Prime; Smart TV</div>
+          <div class="hl-item"><span class="hl-emoji">🏓</span>Ping pong & foosball</div>
+          <div class="hl-item"><span class="hl-emoji">🚗</span>Parking for 10+ vehicles</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Sleeping layout</h2>
+        <div class="sleep-grid">
+          <div class="sleep-house">
+            <h3>Casa Rio</h3>
+            <ul>
+              <li><span class="room">👑 Primary Suite</span><span>King bed</span></li>
+              <li><span class="room">🛏️ Bedroom 2</span><span>Queen bed</span></li>
+              <li><span class="room">🛏️ Bedroom 3</span><span>Two queen beds</span></li>
+              <li><span class="room">🛏️ Bedroom 4</span><span>Queen bed</span></li>
+              <li><span class="room">🛋️ Living room</span><span>2 sofa beds &mdash; extra sleeping for up to 2 more guests</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="desc" style="margin-top:16px; font-size:13.5px;">Sleeps 10 comfortably in the four bedrooms, up to 12 with the living room sofa beds in use.</p>
+      </section>
+
+      <section>
+        <h2>What this place has</h2>
+        <div class="amenities-grid" id="amenitiesGrid"><div class="am-col"><h4>♨️ Hot Tub & Outdoors</h4><ul><li>Hot tub</li><li>Alfresco dining</li><li>BBQ grill</li><li>BBQ utensils</li><li>Garden</li><li>Hammock</li><li>Outdoor seating</li><li>Patio</li><li>Mountain view</li><li>River view</li><li>Pool view</li><li>Waterfront</li></ul></div>
+<div class="am-col"><h4>🎮 Entertainment</h4><ul><li>Pool table</li><li>Ping pong table</li><li>Game console</li><li>Life-size games</li><li>Smart TV</li></ul></div>
+<div class="am-col"><h4>🍳 Kitchen & Dining</h4><ul><li>Full kitchen</li><li>Dishwasher</li><li>Oven</li><li>Stove</li><li>Microwave</li><li>Freezer</li><li>Coffee maker</li><li>Toaster</li><li>Dishes & silverware</li><li>Dining table</li><li>Cooking basics</li><li>Wine glasses</li></ul></div>
+<div class="am-col"><h4>🛋️ Comfort</h4><ul><li>Air conditioning</li><li>Heating</li><li>Ceiling fans</li><li>Blackout curtains</li><li>Extra pillows & blankets</li><li>Bed linens</li><li>Iron</li><li>Hangers</li><li>Closet space</li><li>Bathtub</li><li>Shower</li><li>Hair dryer</li><li>Shampoo</li><li>Conditioner</li><li>Body soap</li><li>Shower gel</li><li>Towels & essentials</li><li>Hot water</li></ul></div>
+<div class="am-col"><h4>👶 Family</h4><ul><li>High chair</li></ul></div>
+<div class="am-col"><h4>🅿️ Parking, Wi-Fi & Safety</h4><ul><li>Free on-site parking</li><li>High-speed Wi-Fi (Starlink)</li><li>Washer</li><li>Dryer</li><li>Smoke detector</li><li>CO detector</li><li>Fire extinguisher</li><li>First aid kit</li><li>Exterior security cameras</li><li>Private entrance</li><li>Private living room</li></ul></div>
+<div class="am-col"><h4>✨ More</h4><ul><li>Cleaning products</li></ul></div></div>
+      </section>
+
+      <section>
+        <h2>House rules</h2>
+        <div class="rules-list">
+          <div class="rule-row"><b>Check-in / out</b><span>Check-in from 4:00 PM, check-out by 10:00 AM. Early check-in or late check-out available on request.</span></div>
+          <div class="rule-row"><b>Who can book</b><span>Primary guest must be 25 or older. Children and infants are welcome.</span></div>
+          <div class="rule-row"><b>Pets</b><span>Not pet-friendly.</span></div>
+          <div class="rule-row"><b>Occupancy</b><span>Maximum 12 guests &mdash; please keep your group within the listed max.</span></div>
+          <div class="rule-row"><b>Quiet hours</b><span>10:00 PM &ndash; 8:00 AM. No parties or events.</span></div>
+          <div class="rule-row"><b>Smoking</b><span>No smoking or vaping indoors. No fireworks.</span></div>
+          <div class="rule-row"><b>Cameras</b><span>Exterior security cameras monitor outdoor areas only &mdash; no indoor cameras.</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Getting there</h2>
+        <div class="nearby-list">
+          <div class="nearby-item"><span class="dist">~25 min</span><span class="d">🏞️ Yosemite&rsquo;s South Entrance &mdash; closer than either of our other two homes; the Valley&rsquo;s waterfalls and iconic viewpoints are about another hour past the gate</span></div>
+          <div class="nearby-item"><span class="dist">~15 min</span><span class="d">🏖️ Bass Lake &mdash; swimming, boating, lakeside sun</span></div>
+          <div class="nearby-item"><span class="dist">~20 min</span><span class="d">🎰 Chukchansi Gold Resort &amp; Casino &mdash; dining and entertainment</span></div>
+          <div class="nearby-item"><span class="dist">~20 min</span><span class="d">🏘️ Coarsegold Historic Village &mdash; shops and local charm</span></div>
+          <div class="nearby-item"><span class="dist">~10 min</span><span class="d">🛍️ Downtown Oakhurst &mdash; restaurants, groceries, local shops</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Reviews at Casa Rio</h2>
+        <div class="p-reviews">
+          <div class="p-review"><div class="stars">★★★★★</div><p>&ldquo;This vacation was very important to my family and we wanted it to be memorable. The game room, the peaceful creekside setting, and the beautiful views made our family getaway special. Hari was the most responsive and friendly host I&rsquo;ve encountered on Airbnb.&rdquo;</p><footer>Jackie</footer></div>
+          <div class="p-review"><div class="stars">★★★★★</div><p>&ldquo;Loved our stay! Great jump off spot to get to Yosemite. Such a cool place with an amazing view and right along the creek. The game room was a 10. Host was super responsive and made the whole process really smooth and easy. We&rsquo;ll be back!&rdquo;</p><footer>Ben</footer></div>
+          <div class="p-review"><div class="stars">★★★★★</div><p>&ldquo;Amazing place. Perfect for big families looking for a cozy plan close to Yosemite. Hari was the best host.&rdquo;</p><footer>Gustavo</footer></div>
+        </div>
+        <a href="/reviews" class="all-photos">See all reviews &rarr;</a>
+      </section>
+    </div>
+
+    <aside>
+      <div class="book-card">
+        <div class="booking-widget">
+          <script
+            src="https://cdn.hsptb.com/direct-booking-widget/widget-loader.prod.js"
+            data-site-uuid="a2cda2ec-8ff0-4d9d-b134-16d38d104ec9"
+            data-property-id="1925634"
+            data-theme="multi">
+          </script>
+        </div>
+        <div class="note-line">No platform fees. Booked straight with your host, secured by Hospitable.</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+
+<section class="other-homes wrap">
+  <h2>Explore our other homes</h2>
+  <div class="other-homes-grid">
+    <a href="/sunset-terrace" class="oh-card">
+      <h3>Sunset Terrace</h3>
+      <div class="oh-stats">16 guests &middot; 5 bed &middot; 4 bath</div>
+      <span class="oh-go">View home &rarr;</span>
+    </a>
+    <a href="/woodustay" class="oh-card">
+      <h3>WoodUStay</h3>
+      <div class="oh-stats">14 guests &middot; 5 bed &middot; 4 bath</div>
+      <span class="oh-go">View home &rarr;</span>
+    </a>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Inn<span>Yosemite</span></div>
+        <p class="foot-desc">Three private retreats near Yosemite&rsquo;s South Entrance &mdash; booked straight with your host, no platform in between.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/">Our Homes</a>
+          <a href="/compare">Compare</a>
+          <a href="/search">Book Direct</a>
+          <a href="/getting-here">Getting Here</a>
+          <a href="/reviews">Reviews</a>
+        </div>
+        <div class="foot-col">
+          <h4>More</h4>
+          <a href="/blog">Blog</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h4>Follow</h4>
+          <div class="foot-social">
+            <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 InnYosemite. Hosted directly by Hari.</span>
+      <span>Booking secured by Hospitable</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var navInner = document.getElementById('navInner');
+  var anchor = document.getElementById('pageGallery');
+  if(!navInner || !anchor) return;
+
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var dock = !entry.isIntersecting && window.scrollY > 40 && window.innerWidth >= 860;
+        navInner.classList.toggle('is-docked', dock);
+      });
+    }, { rootMargin: '-80px 0px 0px 0px', threshold: 0 });
+    obs.observe(anchor);
+    window.addEventListener('scroll', function(){
+      if(window.scrollY <= 40) navInner.classList.remove('is-docked');
+    }, { passive: true });
+  }
+  window.addEventListener('resize', function(){
+    if(window.innerWidth < 860) navInner.classList.remove('is-docked');
+  });
+})();
+</script>
+
+<script>
+(function(){
+  function wireHospitableWidget(host){
+    if(!host || host.__innWired) return;
+    host.style.setProperty('--hospitable-primary-color', '#16181A');
+    function patch(){
+      var sr = host.shadowRoot;
+      if(!sr) return false;
+      if(!sr.querySelector('style[data-inn-patch]')){
+        var style = document.createElement('style');
+        style.setAttribute('data-inn-patch', '');
+        style.textContent =
+          '.search-bar-container{ width:100% !important; max-width:100% !important; left:0 !important; margin-left:0 !important; padding:0 !important; }' +
+          'button.search-btn{ border-radius:100px !important; padding:0 24px !important; width:auto !important; min-width:150px !important; white-space:nowrap !important; font-family:"Inter",system-ui,sans-serif !important; font-size:13.5px !important; font-weight:500 !important; }';
+        sr.appendChild(style);
+      }
+      var done = false;
+      sr.querySelectorAll('button.search-btn').forEach(function(btn){
+        if(btn.textContent.trim() === 'Search'){
+          btn.textContent = 'Check availability';
+          done = true;
+        }
+      });
+      return done;
+    }
+    if(patch()){ host.__innWired = true; return; }
+    var tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      if(patch() || tries > 40){ clearInterval(iv); host.__innWired = true; }
+    }, 250);
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('hospitable-direct-mps').forEach(wireHospitableWidget);
+  });
+})();
+</script>
+
+
+
+<div class="photo-modal" id="photoModal" hidden>
+  <div class="photo-modal-head">
+    <h2>All photos &middot; Casa Rio</h2>
+    <button class="photo-modal-close" id="photoModalClose" aria-label="Close">&times;</button>
+  </div>
+  <div class="photo-modal-grid" id="photoModalGrid"></div>
+</div>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <div class="lightbox-main" id="lightboxMain">
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&larr;</button>
+    <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-next" id="lightboxNext" aria-label="Next photo">&rarr;</button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+  <div class="lightbox-strip" id="lightboxStrip"></div>
+</div>
+
+<script>
+(function(){
+  var GALLERY_IMAGES = [{"u":"https://assets.hospitable.com/property_images/1925634/0zf1sfbGT3MbHeRMGkRqtNQCh38jCjvUQhnBbM36.jpg","t":"https://assets.hospitable.com/property_images/1925634/oRAZgd9hGAYEbLCRpFZrqjC0YdNUPg8KSMnL77fY.jpg","c":"Twilight hillside retreat with wraparound deck, gazebo, and hot tub"},{"u":"https://assets.hospitable.com/property_images/1925634/YXirEmtJvd8OPbtln9bTYaSgEjNBYWdKX4fm6ADq.jpg","t":"https://assets.hospitable.com/property_images/1925634/ZVrEoWtkeq85z8ov4iUs3gRZIzliqqJM62iu1qPw.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/EPt0e80lb3QIIKnLG6DcJaPjAXLM7mFebWWgUkiv.jpg","t":"https://assets.hospitable.com/property_images/1925634/QBIA58MlWY248R8zSlVtGYccZI7OngarlszggZ14.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/RvJdpk0ktElgY5Ln9xoCYrqLe4yB7TILXmnOSH2n.jpg","t":"https://assets.hospitable.com/property_images/1925634/g7ZMoCRj6hXbYeMf2OzkYk7z67JgtvKBVEkHTpT7.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/iNDhsh6f1TfO3NXOysXtEUPhQrTY8APPMWpKWujG.jpg","t":"https://assets.hospitable.com/property_images/1925634/pXewjSv1CxMBUxwl4KDBN9RcrGeDq6EmXNtQ9VoE.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/frsAmWrDZbGyoa9WOi0oAqlQRQGnd7r3dWxTkRfl.jpg","t":"https://assets.hospitable.com/property_images/1925634/ywm3Phe60F1C1o81dMoW2tXbcIIDblxuovQfPPYs.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/ys9ygSj2l5raaq18qe2UFUWmYIzkWfjz2L4N1EWC.jpg","t":"https://assets.hospitable.com/property_images/1925634/shMdVHHDqhgzzduOI5UjC6Ap8kMPhaM6AFoaWnqC.jpg","c":"Scenic hillside retreat with a stunning private waterfall view"},{"u":"https://assets.hospitable.com/property_images/1925634/6HbxYqCSIkiBedmdq5BGFxnxzfAszx0H1NkpLWU9.jpg","t":"https://assets.hospitable.com/property_images/1925634/EnhTdPPBb86Nnsca3znHKRzZUbuR9qzp6Hze9Eyo.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/tEDg8jig2HZSIXGpCYIoAUmeyTxCYefDPTHKhgeO.jpg","t":"https://assets.hospitable.com/property_images/1925634/jmXj3u8A0p9me1tklompLspKYRw9DTR6OgwSJX2a.jpg","c":"Life-size outdoor chess and games on a spacious, lighted deck"},{"u":"https://assets.hospitable.com/property_images/1925634/Jr9FK6OAjmlYMG4KdOVSHqTcV6iFf3TrZMrFB4tB.jpg","t":"https://assets.hospitable.com/property_images/1925634/bc4MarcxxtlFD444jHZvwl8F6y9gUPiZz0Fpe650.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/ZAdPzOgDOEY4bBcCUwRzailneSKSqXxWwFlT6auC.jpg","t":"https://assets.hospitable.com/property_images/1925634/H89ilc7nSdyFH5YCFEnb2nSqtr92tL8UjWwJt7yb.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/OQT8sfSAJuQqFVmaiwbkrcWs8nQnD6hsFRGAp8Qf.jpg","t":"https://assets.hospitable.com/property_images/1925634/VjzRJzOeBZtGxLlqO9NKxyyon0yG3KCF1KRrbCI5.jpg","c":"Sunlit great room with vaulted wood ceilings, fireplace, and view deck"},{"u":"https://assets.hospitable.com/property_images/1925634/VOd5sx5XrllZqlYdqhnSF8TMkSxhtetacr7Gi1dO.jpg","t":"https://assets.hospitable.com/property_images/1925634/NghAAub0Jl2fAv9JYkfpKr4Gl4FWoxGry71gyJMd.jpg","c":"Sunny dining room with vaulted wood ceilings and stunning forest views"},{"u":"https://assets.hospitable.com/property_images/1925634/6ea1RP6lqJiu4hj37f93vZRCaXgTWtTKxCsGEwQp.jpg","t":"https://assets.hospitable.com/property_images/1925634/ITACOxqPkM1Umf1HSfXFqPm2LMHPFioijncJDNli.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/TO54YDeLrWDNjYCiwWK6bWo17t7hOSAxNonmHafT.jpg","t":"https://assets.hospitable.com/property_images/1925634/umPCTNEnOMAiyqRo3PXLbZbw3pU8gccJCV35MQvB.jpg","c":"Spacious kitchen with gas cooktop, double ovens, and warm wood cabinetry"},{"u":"https://assets.hospitable.com/property_images/1925634/QH46W5ZAxZtPl7uKbk6tjFbtXm3yZiMa29HWdHZm.jpg","t":"https://assets.hospitable.com/property_images/1925634/AkcBhYB4WoisnipJcg6j1JmvCimpSxB1kduBUiro.jpg","c":"Spacious wood-accented kitchen with island, double ovens, and cozy open layout"},{"u":"https://assets.hospitable.com/property_images/1925634/DD8OYYxcx7eF8Eyf8mAcKHhi0rMWt66Tw16XaKD5.jpg","t":"https://assets.hospitable.com/property_images/1925634/LCP1t3RPe0ogmhWvQHUqTxEsB1gdkn2fz1aPme5w.jpg","c":"Spacious rustic kitchen with breakfast bar and stainless appliances"},{"u":"https://assets.hospitable.com/property_images/1925634/Vat1TGzL9z0gYkWuZzmYKFxVGTpwYuwvsR6AX92Y.jpg","t":"https://assets.hospitable.com/property_images/1925634/0JbaJ3DY4Ij39kRApRmkugLTqUPOiDBVtO71SLGS.jpg","c":"Bright kitchen with mountain views, farmhouse sink, and spacious counters"},{"u":"https://assets.hospitable.com/property_images/1925634/Zv0V1ROWgmSaiM0D4dSaaMlKSZQnbS4JDIre3uBZ.jpg","t":"https://assets.hospitable.com/property_images/1925634/SliiWIE14BYHU9zsHI0Lu0qR1RPJXbCO1hRmKU88.jpg","c":"Vaulted wood-ceiling bedroom with private deck and hot tub access"},{"u":"https://assets.hospitable.com/property_images/1925634/izq8B7n0kepXjDZuua5dQVHL8LCL5aoo4Uwfgkgm.jpg","t":"https://assets.hospitable.com/property_images/1925634/s9hxWTRlcMj4TrLDUYaG7rSQ7T8VNSd8lzcTSm7d.jpg","c":"Bright rustic bedroom with vaulted wood ceilings and wall-mounted TV"},{"u":"https://assets.hospitable.com/property_images/1925634/bH9iFkvgJ0I5oxxeXsjKjWgduixbsCGdeBvHDXqJ.jpg","t":"https://assets.hospitable.com/property_images/1925634/p1N8uOubB3wrbcZdZA2JJ8Umrqzu1QFK47qykt4L.jpg","c":"Bright minimalist bedroom with vaulted ceiling and natural light"},{"u":"https://assets.hospitable.com/property_images/1925634/7Zu0Y2ZYl2yFH72TSS38WF0k9eArBaxzVrLw6oB8.jpg","t":"https://assets.hospitable.com/property_images/1925634/ZIx6lrX9juueE3Q4YOAtAez3jPoAVyelBrHGfqnl.jpg","c":"Bright corner bedroom with treetop views and stylish modern wood furnishings"},{"u":"https://assets.hospitable.com/property_images/1925634/M2V3eRZeZ6ObwguzlsS9KGOqarcr7IHkCBMo9FBp.jpg","t":"https://assets.hospitable.com/property_images/1925634/Ky3FyDiuBCtrdlrfJbez98cpVfUSHiLoKMkKfugp.jpg","c":"Bright vaulted bedroom with TV, fireplace, and peaceful natural light"},{"u":"https://assets.hospitable.com/property_images/1925634/TdJzw6euZWy4GsaODFrbD0C0pYPmvyRhds0tIUek.jpg","t":"https://assets.hospitable.com/property_images/1925634/GdQW2Xr34KsKpSwgiWW5BOmqffP4zxqChh5s7qit.jpg","c":"Bright king bedroom with forest views, natural light, and cozy modern touches"},{"u":"https://assets.hospitable.com/property_images/1925634/pSVFBPM1eB2wUry1z7pVK8T2gSZpukF97ckgxWB3.jpg","t":"https://assets.hospitable.com/property_images/1925634/iRxKSCJzyb7I61iM8HdiFEUziuRYTtBdV3UlHLiU.jpg","c":"Bright double-queen room with mountain views and airy vaulted ceilings"},{"u":"https://assets.hospitable.com/property_images/1925634/aVFI7zZ9CgA95yQT4uHlF1QUdIvJL7BX5PGZ9E9r.jpg","t":"https://assets.hospitable.com/property_images/1925634/2iEONf6WHLIBQwkZc9oWDvFgmp2zUJJPVI0V8XKy.jpg","c":"Bright double-bedroom with hardwood floors and space for families"},{"u":"https://assets.hospitable.com/property_images/1925634/73z33ngeZWT0C7a6j929uNw7q1RRLSzd1GTelDyN.jpg","t":"https://assets.hospitable.com/property_images/1925634/2RMrqBbcm4jqDUGGtNnfqhpmEz9LDRsbj8J33aTS.jpg","c":"Bright bathroom with tiled tub-shower and natural light"},{"u":"https://assets.hospitable.com/property_images/1925634/etciMefmsM29tbwLyHsR9ujPiOATW1KSTMcE08t8.jpg","t":"https://assets.hospitable.com/property_images/1925634/h5d34TJjd2ffWlUoLYYKZCRpbDlGJkSgawh2M3Ng.jpg","c":"Bright bathroom with spacious vanity, soaking tub, and peaceful tree views"},{"u":"https://assets.hospitable.com/property_images/1925634/6gO7SAeTaxuOXfY3WxZFWwNhQQiKDqZK2GQpFQPF.jpg","t":"https://assets.hospitable.com/property_images/1925634/qNHPLRjkhKIt9hAXo0VC9JOyQxdeFwFOQ6q44qwn.jpg","c":"Bright full bath with large vanity, tub-shower combo, and warm wood finishes"},{"u":"https://assets.hospitable.com/property_images/1925634/vvCyC5kW33cfmSkgU2oxOQQCiC8ZKFH1ryXNEFWo.jpg","t":"https://assets.hospitable.com/property_images/1925634/Uy82En3lRQB5zUtZEWBBKtSINQDAd6KEBJd0HWk8.jpg","c":"Bright vaulted lounge with TV, leather seating and fun racing simulator"},{"u":"https://assets.hospitable.com/property_images/1925634/BLd6NaAFb3NF8KpMIxGTYh1b3cv13ZPpSiuFmyt6.jpg","t":"https://assets.hospitable.com/property_images/1925634/uZQ0Y7bMBbGUXl4YGoDIUj9OsG8FkVd9m21SBufg.jpg","c":"Bright loft lounge with vaulted wood ceilings, balcony views, and gaming setup"},{"u":"https://assets.hospitable.com/property_images/1925634/yLevyYBV5E7TMZhnMABWvwFtHfWMqBewTBxWmkXq.jpg","t":"https://assets.hospitable.com/property_images/1925634/ERfmnejLR23HrjtwSdYVUCS9iZCPoAutwMcSQoNz.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/4hhCVnp1Rx7RwRRcU1oANHtJoHS2wGrEwdGGsDEA.jpg","t":"https://assets.hospitable.com/property_images/1925634/jlpvNDxz8nlmZsWxfTVkvsHvMVL18tzvhjxAAYdv.jpg","c":"Spacious deck with cornhole and outdoor dining for sunny guest hangouts"},{"u":"https://assets.hospitable.com/property_images/1925634/MrP91THTnq2UnOyqVfDqp5ItinI4FWdgXxxgQJcX.jpg","t":"https://assets.hospitable.com/property_images/1925634/XsOwikWiFqPXomo5gBIkVNcGUrLWir6ZJYu3nRks.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/OcBmw2QvtFNp4PPBhERZIBvhsPkVkGZk7um0lnnU.jpg","t":"https://assets.hospitable.com/property_images/1925634/RStscikRVA8VyYnKZWJMzgPX4G6Tv9fKZSGSGd8w.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/2BC69qNejg44i1BJOnPBRXip8DhJK7FAwld9JBpP.jpg","t":"https://assets.hospitable.com/property_images/1925634/HaJ9nt7lYpHqPiZBO6LyRsR91AJIAVG49e9QTqRU.jpg","c":"Panoramic sunset valley views from a peaceful hillside retreat"},{"u":"https://assets.hospitable.com/property_images/1925634/euW2fOfahnCrpGIO76Ms0a2dor6JXQOcvS1yTgcU.jpg","t":"https://assets.hospitable.com/property_images/1925634/9zvChb4BlrhknG5NnshtkfN8VcI6jFHaT30orFaz.jpg","c":"Bright great room with vaulted wood ceilings and cozy seating"},{"u":"https://assets.hospitable.com/property_images/1925634/R35zaAHKx6IZ7Pco3djm4NfBmqOdSUsBVVj2yZbT.jpg","t":"https://assets.hospitable.com/property_images/1925634/osD64FEWEniGRYoHQvlwTvg5CA7JMj6Tdn8B4D9j.jpg","c":"Vaulted wood ceilings, mountain views, and a bright open living space"},{"u":"https://assets.hospitable.com/property_images/1925634/Rqdo3t0GJRUSY359HgYprmg4w9kP7h58Nee1ZMxO.jpg","t":"https://assets.hospitable.com/property_images/1925634/yXh3mPp5FxkJHLygcFiZ0lNFszXdcSZ2qZxWZrdB.jpg","c":"Cozy vaulted living room with forest views and a charming brick fireplace"},{"u":"https://assets.hospitable.com/property_images/1925634/5BliC4PGOQP9J9ysLIzh6w6rlHWeHPz0435HhsLb.jpg","t":"https://assets.hospitable.com/property_images/1925634/S5I0aOuDrGvqL3JWqL38MUIoYsZsA7AY1Ki1y9iK.jpg","c":"Vaulted wood ceilings, fireplace, and scenic views in a bright great room"},{"u":"https://assets.hospitable.com/property_images/1925634/iAmV8zERmx3uBX38DyWRQVcJrm1uh0sfEdjE8AIB.jpg","t":"https://assets.hospitable.com/property_images/1925634/Ne1zcAETkIkssnmtgvcaoKvmTUAoOgosyJooHQO0.jpg","c":"Bright dining area with mountain views and open kitchen seating"},{"u":"https://assets.hospitable.com/property_images/1925634/z420QgeqxoIjpKpWKp9M20VBUnGAFvBSLv6xhkYT.jpg","t":"https://assets.hospitable.com/property_images/1925634/4HG1qbvA4b8y1kYe2mVp4ezHDfiyCulslRRSVMTe.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/J1hxCdwpuygyQTUzsCylpjY90fDH4Vi1aTlCbkL8.jpg","t":"https://assets.hospitable.com/property_images/1925634/XKRb94M2vjS5lRPVM6Q4qrj6Ci7OhWsjzH2LUDog.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/CPLnhO26450NTRJCDQoxRMyRjfkxufhFG9LrVtzw.jpg","t":"https://assets.hospitable.com/property_images/1925634/2dg7dYdTFlEBwAhnudT4h3y1ZQLKiTNrzlkMoSh1.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/WSOK1JlE1HUet7AzatXlOsV4hKzjiL3UF3yI12HP.jpg","t":"https://assets.hospitable.com/property_images/1925634/0A3DKZINdpGW4oFTpcahkpD2OYbsY8ivePdc6dpT.jpg","c":"Hillside retreat with wraparound deck, gazebo, and hot tub at dusk"},{"u":"https://assets.hospitable.com/property_images/1925634/u2Wuh4elUFIzAONoSf20NPaStQbY0omZi5CwjWRl.jpg","t":"https://assets.hospitable.com/property_images/1925634/lcaRLoDyHSFXvTWOIhzEtCtnuI5GY4qjnl54ARyl.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/dXVmlBaNOqsLn0KYDlSsjpjmYMhXSLqu3Iz8S86u.jpg","t":"https://assets.hospitable.com/property_images/1925634/Np9LJXEOQnQH86j42tCCv5q6TRVtAm2UQqNz45ib.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/ndxVOh9rSut75PK9R3nMyjPIzzjRpr9S619ztlxZ.jpg","t":"https://assets.hospitable.com/property_images/1925634/sADnvBBV704jLPi7L5YsQrWCEeIZD28FyAhkQccv.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/LUWJVh75REh0uwe6z9s1uDt7NoMpjUCxgdQL1crv.jpg","t":"https://assets.hospitable.com/property_images/1925634/MhoOZR1h4cx1Sgmrzdt3JZ9iKfLV6niTjJDqkiUE.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/APi1OdI6vWTe7XktKCjE9xD0FEPtgUlYzKftxa85.jpg","t":"https://assets.hospitable.com/property_images/1925634/YqUIeJ0L3KqOAnmJ8WPm2pPpyzNL21tvDoyhqWwA.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/feVe3PtpezXuSY2XLwRNw1LNDM72WVDfS9NP1k4Q.jpg","t":"https://assets.hospitable.com/property_images/1925634/tQ8DPykW0anQTYyIjpuwhnXshL8lCe0iCKh0yFas.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/8xumo48N3YoN2BKKb7ZgGiszO8A5J9HqeF7WfXQB.jpg","t":"https://assets.hospitable.com/property_images/1925634/Oirr2dLNKHWoHb4IpSqfDoKGPWlJ9kJy7ifO76b3.jpg","c":"Private hillside hot tub with glowing spa lights and peaceful sunset views"},{"u":"https://assets.hospitable.com/property_images/1925634/8XHEEOSjm9mKH3tHSQUbzcfZFL5uxGEiOz6vJkzy.jpg","t":"https://assets.hospitable.com/property_images/1925634/3TfWda8mZDlW3z6MP131b2ZTsws2MEimXiecn02U.jpg","c":"Inviting sunset exterior with lit deck, balcony, and giant outdoor chess"},{"u":"https://assets.hospitable.com/property_images/1925634/27vc3Xe7LJTpB0WTqGuZTJWSkktjcHoF3PowM8qN.jpg","t":"https://assets.hospitable.com/property_images/1925634/XTp3EeiKurVxSvkCS2V8bSNSXylaF7pzHBcUmEmJ.jpg","c":"Inviting home with spacious driveway and glowing sunset views"},{"u":"https://assets.hospitable.com/property_images/1925634/KScU9BuiGY9KzYHS1LiM4zorKYTPpQffxVc6KmuF.jpg","t":"https://assets.hospitable.com/property_images/1925634/mDVGG8IdK0svOErPydLPV9ukp51TjQOmybqNfs6O.jpg","c":"Scenic mountain sunset with a rushing creek and panoramic valley views"},{"u":"https://assets.hospitable.com/property_images/1925634/QqBO0xdAlfO2KaUKLB6QjS8m776vappKyuUKUDGB.jpg","t":"https://assets.hospitable.com/property_images/1925634/YxM4UcFRRoguNRoB4IM3hIP3d6JTcm9nUZTwvaUx.jpg","c":"Private wooded retreat with spacious driveway and detached garage"},{"u":"https://assets.hospitable.com/property_images/1925634/N1acogOAbiQyw8xNiYOoYUEY4zTmjxRA3dddL2Oe.jpg","t":"https://assets.hospitable.com/property_images/1925634/FU96jJtycq1nM1vbPxr8MEcbD3Vok1GlYmEK67ZL.jpg","c":"Private mountain retreat with sweeping valley views and peaceful seclusion"},{"u":"https://assets.hospitable.com/property_images/1925634/ch9uKfr0WmsUIqGjH9skit8seRDfP0SVwiiv3PQ5.jpg","t":"https://assets.hospitable.com/property_images/1925634/Ov1FC7I8zApkvRFcXYEgFuaNBOv9JyXiI4GsoJLh.jpg","c":"Scenic creekside deck with string lights and peaceful wooded views"},{"u":"https://assets.hospitable.com/property_images/1925634/9YaNgClcADlUadnco87ygW2SukFU1kzKmI7IlNur.jpg","t":"https://assets.hospitable.com/property_images/1925634/iBsznTowbccFsrmHy4kJKGGhnbpuTznGVkgzdsEd.jpg","c":"Private forest-view hot tub with glowing spa lights at sunset"},{"u":"https://assets.hospitable.com/property_images/1925634/AEH229ix7asTcoKg6ILouPzxqpT2oVeEHnyrc3MX.jpg","t":"https://assets.hospitable.com/property_images/1925634/yaTbbv4BUUdtYKkVuQaAXN054y0ApvlU4LIWrVOz.jpg","c":""},{"u":"https://assets.hospitable.com/property_images/1925634/aEMsHnPKtpgwwxOhYSPp4BdbPv2oGZF47wMbZ6vf.jpg","t":"https://assets.hospitable.com/property_images/1925634/ceK4Py41qL1hhm7iNW608JLhdoCHNRBWRGlzFWmz.jpg","c":"Bright entryway with warm wood staircase and stylish modern decor"},{"u":"https://assets.hospitable.com/property_images/1925634/ffeAUJdW2usdQxVxnwAAUBjBWAKl0M36bixE4Onb.jpg","t":"https://assets.hospitable.com/property_images/1925634/Hj0j8x3gPNgyfZKVqIwk51QaejFXa56YkkxW06xl.jpg","c":"Bright wood staircase leading to a clean, welcoming entryway"},{"u":"https://assets.hospitable.com/property_images/1925634/XHmuYLO7atGVRYroVthlVfEVx7MwmvJL7C2gc6jG.jpg","t":"https://assets.hospitable.com/property_images/1925634/xcRVv05SuVQQVMmSZxvNOVNaMNwqfFarXMrV1CaN.jpg","c":"Bright entryway with wood accents, natural light, and a warm welcoming feel"},{"u":"https://assets.hospitable.com/property_images/1925634/xb1Z6Tvds4c1ZYVuiYqdLm70SnO9XDeqS05HtYlk.jpg","t":"https://assets.hospitable.com/property_images/1925634/cvSgJXAqfxtV6VJJXZqoFZyLP5uz49rtEj4eZJLr.jpg","c":"Spacious laundry room with washer/dryer, utility sink, and ample storage"},{"u":"https://assets.hospitable.com/property_images/1925634/5DuFrMlfh2bNnejgGe8P08M5GQaIf739BKxifpiX.jpg","t":"https://assets.hospitable.com/property_images/1925634/hNFYTPoTZQfqvV0cvm50TI8c6ce3VBn05xwSR9cc.jpg","c":"Warm, inviting entry with stone path and charming wooded curb appeal"},{"u":"https://assets.hospitable.com/property_images/1925634/toHFcgTJFoFA483tkIFgaBJr1cUTdM2zd3MwKSjS.jpg","t":"https://assets.hospitable.com/property_images/1925634/uz5f9b5pzJCE0KxRYKzTCH8KvEMAdtZv8gvxer0m.jpg","c":"Sweeping valley and mountain views beneath a dramatic sunset sky"},{"u":"https://assets.hospitable.com/property_images/1925634/xsGSoEDyebolGd3wEuLN7qpkuG7gUELpVDVHxjpP.jpg","t":"https://assets.hospitable.com/property_images/1925634/9B7h8lYYVBhB406pb4ScdAkXYioLvK158wzh1jSu.jpg","c":"Secluded hillside retreat with creekside views and mountain scenery"},{"u":"https://assets.hospitable.com/property_images/1925634/t7AT80Gfkdd6VAo3Fnv8kaacqkSGRYz4oWvjqTuo.jpg","t":"https://assets.hospitable.com/property_images/1925634/tCVG18mqPI3eCRqNVXLYcDyUhM1ToW5yO2wvzf4O.jpg","c":"Scenic waterfall and granite creekside views in a peaceful natural setting"},{"u":"https://assets.hospitable.com/property_images/1925634/R4r7se9ycbms6MK5gTdTVtq9Xtd17R3QZmHuh3Nz.jpg","t":"https://assets.hospitable.com/property_images/1925634/H1bBLcMLEadD5rFVnGrcT7MG4jkicnVugpahnEiI.jpg","c":"Scenic waterfall and granite cliffs surrounded by lush natural beauty"},{"u":"https://assets.hospitable.com/property_images/1925634/HlWiUIZ5jCQ4E1HXUGYexaW3uwndQnEvyNEYm8z8.jpg","t":"https://assets.hospitable.com/property_images/1925634/H4uRM0RC0lT8OZZqkrQMQ4KqGA9d53G0EzAPcCmx.jpg","c":"Scenic waterfall framed by granite boulders and peaceful bushland"},{"u":"https://assets.hospitable.com/property_images/1925634/CCMx9FR9c2nWCTVHz0pzOLWmTgA8tCzubKsIExr9.jpg","t":"https://assets.hospitable.com/property_images/1925634/WkXTmO0Nm6s9IQ73HCbLiAiIcSULE1EBOLLFzBRJ.jpg","c":""}];
+  var grid = document.getElementById('photoModalGrid');
+  if(!grid) return;
+  GALLERY_IMAGES.forEach(function(img, i){
+    var el = document.createElement('img');
+    el.src = img.t;
+    el.loading = 'lazy';
+    el.alt = img.c || 'Photo of Casa Rio';
+    el.addEventListener('click', function(){ openLightbox(i); });
+    grid.appendChild(el);
+  });
+
+  var modal = document.getElementById('photoModal');
+  var modalClose = document.getElementById('photoModalClose');
+  function openModal(){ modal.hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeModal(){ modal.hidden = true; document.body.style.overflow = ''; }
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+
+  document.querySelectorAll('.all-photos').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); openModal(); });
+  });
+
+  var galleryLinks = document.querySelectorAll('#pageGallery a');
+  galleryLinks.forEach(function(a, i){
+    a.addEventListener('click', function(e){ e.preventDefault(); openLightbox(i); });
+  });
+
+  var current = 0;
+  var lightbox = document.getElementById('lightbox');
+  var lightboxMain = document.getElementById('lightboxMain');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxCounter = document.getElementById('lightboxCounter');
+  var lightboxStrip = document.getElementById('lightboxStrip');
+  var stripThumbs = [];
+
+  GALLERY_IMAGES.forEach(function(img, i){
+    var t = document.createElement('img');
+    t.src = img.t;
+    t.loading = 'lazy';
+    t.alt = img.c || 'Photo ' + (i + 1);
+    t.addEventListener('click', function(){ current = i; updateLightbox(); });
+    lightboxStrip.appendChild(t);
+    stripThumbs.push(t);
+  });
+
+  function openLightbox(i){
+    current = i;
+    updateLightbox();
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function updateLightbox(){
+    var img = GALLERY_IMAGES[current];
+    lightboxImg.src = img.u;
+    lightboxImg.alt = img.c || '';
+    lightboxCounter.textContent = (current + 1) + ' / ' + GALLERY_IMAGES.length;
+    stripThumbs.forEach(function(t, i){ t.classList.toggle('is-current', i === current); });
+    var activeThumb = stripThumbs[current];
+    if(activeThumb && activeThumb.scrollIntoView){
+      activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }
+  function closeLightbox(){ lightbox.hidden = true; document.body.style.overflow = modal.hidden ? '' : 'hidden'; }
+  function prev(){ current = (current - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length; updateLightbox(); }
+  function next(){ current = (current + 1) % GALLERY_IMAGES.length; updateLightbox(); }
+
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrev').addEventListener('click', prev);
+  document.getElementById('lightboxNext').addEventListener('click', next);
+  lightboxMain.addEventListener('click', function(e){ if(e.target === lightboxMain) closeLightbox(); });
+
+  // Swipe / drag navigation (touch on mobile, mouse-drag on desktop) via Pointer Events
+  var drag = null;
+  lightboxMain.addEventListener('pointerdown', function(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { startX: e.clientX, startY: e.clientY, moved: false, id: e.pointerId };
+    try{ lightboxMain.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  lightboxMain.addEventListener('pointermove', function(e){
+    if(!drag || drag.id !== e.pointerId) return;
+    var dx = e.clientX - drag.startX;
+    var dy = e.clientY - drag.startY;
+    if(!drag.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) drag.moved = true;
+  });
+  function endDrag(e){
+    if(!drag || drag.id !== e.pointerId){ drag = null; return; }
+    var dx = e.clientX - drag.startX;
+    if(drag.moved && Math.abs(dx) > 40){ if(dx < 0) next(); else prev(); }
+    drag = null;
+  }
+  lightboxMain.addEventListener('pointerup', endDrag);
+  lightboxMain.addEventListener('pointercancel', function(){ drag = null; });
+  lightboxImg.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+  document.addEventListener('keydown', function(e){
+    if(lightbox.hidden) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowLeft') prev();
+    if(e.key === 'ArrowRight') next();
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var panel = document.getElementById('navMobile');
+  if(!toggle || !panel) return;
+  function closeMenu(){
+    panel.classList.remove('is-open');
+    toggle.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu(){
+    panel.classList.add('is-open');
+    toggle.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+  toggle.addEventListener('click', function(){
+    if(panel.classList.contains('is-open')) closeMenu(); else openMenu();
+  });
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeMenu();
+  });
+})();
+</script>
