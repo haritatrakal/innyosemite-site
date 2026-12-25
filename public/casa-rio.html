@@ -120,6 +120,7 @@ img{max-width:100%; display:block;}
 @media (min-width:760px){ .p-hero{ padding:20px 48px 0; } }
 .p-hero .loc{ font-size:13.5px; color:var(--accent); font-weight:500; margin-bottom:10px; }
 .p-hero h1{ font-weight:300; font-size:clamp(32px,5vw,56px); letter-spacing:-0.02em; margin:0 0 20px; line-height:1.04; }
+.p-hero .p-subtitle{ font-size:18px; line-height:1.4; color:var(--text-dim); margin:0 0 14px; }
 .p-hero-top{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:24px; }
 .p-stats{ display:flex; flex-wrap:wrap; gap:22px; font-size:14.5px; color:var(--text-dim); }
 .p-stats span{ display:inline-flex; align-items:center; gap:7px; }
@@ -322,6 +323,8 @@ img{max-width:100%; display:block;}
     <div>
       <div class="loc">Oakhurst, CA &middot; Creekside</div>
       <h1>Casa Rio</h1>
+      <!-- Must match the Direct name in Hospitable exactly (Google Vacation Rentals checks it) -->
+      <p class="p-subtitle">Yosemite 4BR &middot; Creekside 9 Acres &middot; Hot Tub</p>
       <div class="p-stats">
         <span><svg class="pstat-icon"><use href="#ic-guests"/></svg><b>10</b> guests</span>
         <span><svg class="pstat-icon"><use href="#ic-bed"/></svg><b>4</b> bed</span>
