@@ -1,0 +1,8 @@
+# InnYosemite — robots.txt
+# Open to search engines and AI assistants/crawlers so our properties
+# can be found and recommended.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://innyosemite.com/sitemap.xml
