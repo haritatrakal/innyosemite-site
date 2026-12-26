@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — InnYosemite</title>
+<meta name="description" content="Local guides to Yosemite, Bass Lake, Oakhurst and Coarsegold from InnYosemite — the people who host you.">
+<link rel="canonical" href="https://innyosemite.com/blog">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23FFFFFF'/%3E%3Cpath d='M12 5 3 19h18z' fill='%23B5691F'/%3E%3Cpath d='M12 5 8.2 11h7.6z' fill='%23FFFFFF' opacity='.35'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InnYosemite">
+<meta property="og:title" content="Blog — InnYosemite">
+<meta property="og:description" content="Local guides to Yosemite, Bass Lake, Oakhurst and Coarsegold from InnYosemite.">
+<meta property="og:url" content="https://innyosemite.com/blog">
+<meta property="og:image" content="https://assets.hospitable.com/property_images/1894136/Sdvb8LXgUxAgy0QnDcaLP2Ap75saw1xBjWEIGjPZ.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog — InnYosemite">
+<meta name="twitter:description" content="Local guides to Yosemite, Bass Lake, Oakhurst and Coarsegold from InnYosemite.">
+<meta name="twitter:image" content="https://assets.hospitable.com/property_images/1894136/Sdvb8LXgUxAgy0QnDcaLP2Ap75saw1xBjWEIGjPZ.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-alt:#F7F6F3; --text:#16181A; --text-dim:#6B6F76;
+  --line: rgba(22,24,26,0.09); --accent:#B5691F; --accent-ink:#FFFFFF; --surface:#FFFFFF;
+  color-scheme: light;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Inter",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+.wrap{ max-width:1240px; margin-inline:auto; padding-inline:24px; }
+@media (min-width:760px){ .wrap{ padding-inline:48px; } }
+
+/* ---------- nav (shared) ---------- */
+.nav{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.nav-inner{ max-width:1240px; margin-inline:auto; padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+@media (min-width:760px){ .nav-inner{ padding:22px 48px; } }
+.brand{ font-size:16px; font-weight:600; letter-spacing:-0.01em; }
+.brand span{ color:var(--accent); font-weight:600; }
+.nav-links{ display:none; gap:28px; font-size:14px; color:var(--text-dim); }
+@media (min-width:860px){ .nav-links{ display:flex; } }
+.nav-links a{ color:inherit; text-decoration:none; }
+.nav-links a:hover{ color:var(--text); }
+.nav-cta{ font-size:13.5px; font-weight:500; padding:10px 20px; border-radius:100px; background:var(--text); color:#fff; text-decoration:none; white-space:nowrap; }
+.nav-cta:hover{ background:var(--accent); }
+.nav-right{ display:flex; align-items:center; gap:18px; }
+.nav-social{ display:none; align-items:center; gap:14px; }
+@media (min-width:860px){ .nav-social{ display:flex; } }
+.nav-social a{ color:var(--text-dim); display:flex; }
+.nav-social a:hover{ color:var(--accent); }
+.nav-social svg{ width:17px; height:17px; }
+
+.nav-toggle{ display:flex; align-items:center; justify-content:center; width:38px; height:38px; border:none; background:transparent; cursor:pointer; color:var(--text); padding:0; flex:none; }
+@media (min-width:860px){ .nav-toggle{ display:none; } }
+.nav-toggle svg{ width:22px; height:22px; }
+.nav-toggle .icon-close{ display:none; }
+.nav-toggle.is-open .icon-menu{ display:none; }
+.nav-toggle.is-open .icon-close{ display:block; }
+.nav-mobile{ display:none; flex-direction:column; background:var(--surface); border-bottom:1px solid var(--line); padding:4px 24px 14px; }
+@media (min-width:760px){ .nav-mobile{ padding:4px 48px 18px; } }
+.nav-mobile.is-open{ display:flex; }
+@media (min-width:860px){ .nav-mobile{ display:none !important; } }
+.nav-mobile a{ padding:13px 2px; font-size:15px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--line); }
+.nav-mobile a:last-child{ border-bottom:none; }
+.nav-mobile a:hover{ color:var(--accent); }
+
+/* ---------- footer ---------- */
+.site-footer{ background:var(--bg-alt); border-top:1px solid var(--line); padding:72px 24px 28px; }
+@media (min-width:760px){ .site-footer{ padding:88px 48px 32px; } }
+.foot-inner{ max-width:1240px; margin-inline:auto; }
+.foot-grid{ display:flex; flex-direction:column; gap:48px; padding-bottom:48px; border-bottom:1px solid var(--line); }
+@media (min-width:760px){ .foot-grid{ flex-direction:row; justify-content:space-between; gap:24px; } }
+.foot-brand{ font-size:17px; font-weight:600; letter-spacing:-0.01em; margin-bottom:14px; }
+.foot-brand span{ color:var(--accent); }
+.foot-desc{ font-size:14px; line-height:1.6; color:var(--text-dim); max-width:32ch; margin:0; }
+.foot-cols{ display:flex; gap:56px; flex-wrap:wrap; }
+.foot-col h4{ font-size:12px; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.04em; margin:0 0 16px; }
+.foot-col{ display:flex; flex-direction:column; gap:11px; }
+.foot-col a{ font-size:14px; color:var(--text); text-decoration:none; }
+.foot-col a:hover{ color:var(--accent); }
+.foot-social{ display:flex; gap:14px; }
+.foot-social a{ color:var(--text); display:flex; }
+.foot-social a:hover{ color:var(--accent); }
+.foot-social svg{ width:18px; height:18px; }
+.foot-bottom{ display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; padding-top:24px; font-size:12.5px; color:var(--text-dim); }
+
+/* ---------- blog index ---------- */
+.blog-head{ max-width:1240px; margin-inline:auto; padding:56px 24px 8px; }
+@media (min-width:760px){ .blog-head{ padding:72px 48px 8px; } }
+.blog-head h1{ font-weight:300; font-size:clamp(28px,4vw,42px); letter-spacing:-0.015em; margin:0 0 10px; }
+.blog-head p{ margin:0; font-size:15.5px; color:var(--text-dim); max-width:62ch; line-height:1.6; }
+
+.blog-grid{ max-width:1240px; margin-inline:auto; padding:40px 24px 90px; display:grid; grid-template-columns:1fr; gap:28px; }
+@media (min-width:640px){ .blog-grid{ grid-template-columns:1fr 1fr; } }
+@media (min-width:980px){ .blog-grid{ grid-template-columns:1fr 1fr 1fr; } }
+.post-card{ display:flex; flex-direction:column; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.post-photo{ width:100%; aspect-ratio:4/3; background-size:cover; background-position:center; }
+.post-body{ padding:20px 22px 24px; }
+.post-tag{ font-size:12px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px; }
+.post-title{ font-size:19px; font-weight:600; letter-spacing:-0.01em; margin:0 0 8px; line-height:1.3; }
+.post-excerpt{ font-size:14px; color:var(--text-dim); line-height:1.6; margin:0; }
+.post-card:hover .post-title{ color:var(--accent); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" style="text-decoration:none;color:inherit;"><div class="brand">Inn<span>Yosemite</span></div></a>
+    <div class="nav-links">
+      <a href="/#homes">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div class="nav-social">
+        <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+      </div>
+      <a href="/" class="nav-cta">Our Homes</a>
+    </div>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+      <a href="/#homes">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+    </div>
+</nav>
+
+<div class="blog-head">
+  <h1>From the host</h1>
+  <p>Local guides to Yosemite, Bass Lake, Oakhurst and Coarsegold &mdash; written by Hari, who hosts all three homes himself.</p>
+</div>
+
+<div class="blog-grid">
+
+  <a class="post-card" href="/blog/yosemite-firefall-2027-guide">
+    <div class="post-photo" style="background-image:url('https://assets.hospitable.com/property_images/1894136/gtbI6JgpsDpD6PHCjAha2XRaF0pgrNCPm2NLbBg4.jpg')"></div>
+    <div class="post-body">
+      <div class="post-tag">Yosemite</div>
+      <h2 class="post-title">Yosemite Firefall 2027: when and where to see it</h2>
+      <p class="post-excerpt">The natural phenomenon that makes Horsetail Fall glow like lava at sunset &mdash; the dates to watch for, where to stand, and how to avoid the worst of the crowds.</p>
+    </div>
+  </a>
+
+  <a class="post-card" href="/blog/best-time-to-visit-yosemite">
+    <div class="post-photo" style="background-image:url('https://assets.hospitable.com/property_images/1925634/2BC69qNejg44i1BJOnPBRXip8DhJK7FAwld9JBpP.jpg')"></div>
+    <div class="post-body">
+      <div class="post-tag">Planning</div>
+      <h2 class="post-title">Best time to visit Yosemite: a season-by-season guide</h2>
+      <p class="post-excerpt">What each season actually looks like near Yosemite's south entrance &mdash; waterfalls, crowds, snow, and which months fill our hot tubs fastest.</p>
+    </div>
+  </a>
+
+  <a class="post-card" href="/blog/bass-lake-oakhurst-coarsegold-guide">
+    <div class="post-photo" style="background-image:url('https://assets.hospitable.com/property_images/1894138/9Sv1NxKDTla0LcX5wcihZCKxZGZrY5VH1cNdbs5n.jpg')"></div>
+    <div class="post-body">
+      <div class="post-tag">Local area</div>
+      <h2 class="post-title">A local's guide to Bass Lake, Oakhurst &amp; Coarsegold</h2>
+      <p class="post-excerpt">What to do on the days you're not in the park &mdash; the lake, the railroad, the wine trail, and the places we actually send our guests.</p>
+    </div>
+  </a>
+
+</div>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Inn<span>Yosemite</span></div>
+        <p class="foot-desc">Three private retreats near Yosemite&rsquo;s South Entrance &mdash; booked straight with your host, no platform in between.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/#homes">Our Homes</a>
+          <a href="/compare">Compare</a>
+          <a href="/search">Book Direct</a>
+          <a href="/getting-here">Getting Here</a>
+          <a href="/reviews">Reviews</a>
+        </div>
+        <div class="foot-col">
+          <h4>More</h4>
+          <a href="/blog">Blog</a>
+          <a href="/faq">FAQ</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h4>Follow</h4>
+          <div class="foot-social">
+            <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 InnYosemite. Hosted directly by Hari.</span>
+      <span>Booking secured by Hospitable</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var panel = document.getElementById('navMobile');
+  if(!toggle || !panel) return;
+  function closeMenu(){
+    panel.classList.remove('is-open');
+    toggle.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu(){
+    panel.classList.add('is-open');
+    toggle.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+  toggle.addEventListener('click', function(){
+    if(panel.classList.contains('is-open')) closeMenu(); else openMenu();
+  });
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeMenu();
+  });
+})();
+</script>
+</body>
+</html>
