@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Direct — InnYosemite</title>
+<meta name="description" content="Check availability and book direct with InnYosemite — Sunset Terrace, WoodUStay, and Casa Rio near Yosemite's South Entrance. No platform fees.">
+<link rel="canonical" href="https://innyosemite.com/search">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23FFFFFF'/%3E%3Cpath d='M12 5 3 19h18z' fill='%23B5691F'/%3E%3Cpath d='M12 5 8.2 11h7.6z' fill='%23FFFFFF' opacity='.35'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InnYosemite">
+<meta property="og:title" content="Book Direct — InnYosemite">
+<meta property="og:description" content="Check availability and book direct with InnYosemite. No platform fees.">
+<meta property="og:url" content="https://innyosemite.com/search">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Book Direct — InnYosemite">
+<meta name="twitter:description" content="Check availability and book direct with InnYosemite. No platform fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-alt:#F7F6F3; --text:#16181A; --text-dim:#6B6F76;
+  --line: rgba(22,24,26,0.09); --accent:#B5691F; --accent-ink:#FFFFFF; --surface:#FFFFFF;
+  color-scheme: light;
+}
+*{box-sizing:border-box;}
+body{ margin:0; background:var(--bg); color:var(--text); font-family:"Inter",system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
+img{max-width:100%; display:block;}
+.wrap{ max-width:1240px; margin-inline:auto; padding-inline:24px; }
+@media (min-width:760px){ .wrap{ padding-inline:48px; } }
+
+.nav{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.nav-inner{ max-width:1240px; margin-inline:auto; padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+@media (min-width:760px){ .nav-inner{ padding:22px 48px; } }
+.brand{ font-size:16px; font-weight:600; letter-spacing:-0.01em; }
+.brand span{ color:var(--accent); font-weight:600; }
+.nav-links{ display:none; gap:28px; font-size:14px; color:var(--text-dim); }
+@media (min-width:860px){ .nav-links{ display:flex; } }
+.nav-links a{ color:inherit; text-decoration:none; }
+.nav-links a:hover{ color:var(--text); }
+.nav-cta{ font-size:13.5px; font-weight:500; padding:10px 20px; border-radius:100px; background:var(--text); color:#fff; text-decoration:none; white-space:nowrap; }
+.nav-cta:hover{ background:var(--accent); }
+.nav-right{ display:flex; align-items:center; gap:18px; }
+.nav-social{ display:none; align-items:center; gap:14px; }
+@media (min-width:860px){ .nav-social{ display:flex; } }
+.nav-social a{ color:var(--text-dim); display:flex; }
+.nav-social a:hover{ color:var(--accent); }
+.nav-social svg{ width:17px; height:17px; }
+.nav-toggle{ display:flex; align-items:center; justify-content:center; width:38px; height:38px; border:none; background:transparent; cursor:pointer; color:var(--text); padding:0; flex:none; }
+@media (min-width:860px){ .nav-toggle{ display:none; } }
+.nav-toggle svg{ width:22px; height:22px; }
+.nav-toggle .icon-close{ display:none; }
+.nav-toggle.is-open .icon-menu{ display:none; }
+.nav-toggle.is-open .icon-close{ display:block; }
+.nav-mobile{ display:none; flex-direction:column; background:var(--surface); border-bottom:1px solid var(--line); padding:4px 24px 14px; }
+@media (min-width:760px){ .nav-mobile{ padding:4px 48px 18px; } }
+.nav-mobile.is-open{ display:flex; }
+@media (min-width:860px){ .nav-mobile{ display:none !important; } }
+.nav-mobile a{ padding:13px 2px; font-size:15px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--line); }
+.nav-mobile a:last-child{ border-bottom:none; }
+.nav-mobile a:hover{ color:var(--accent); }
+
+.site-footer{ background:var(--bg-alt); border-top:1px solid var(--line); padding:72px 24px 28px; }
+@media (min-width:760px){ .site-footer{ padding:88px 48px 32px; } }
+.foot-inner{ max-width:1240px; margin-inline:auto; }
+.foot-grid{ display:flex; flex-direction:column; gap:48px; padding-bottom:48px; border-bottom:1px solid var(--line); }
+@media (min-width:760px){ .foot-grid{ flex-direction:row; justify-content:space-between; gap:24px; } }
+.foot-brand{ font-size:17px; font-weight:600; letter-spacing:-0.01em; margin-bottom:14px; }
+.foot-brand span{ color:var(--accent); }
+.foot-desc{ font-size:14px; line-height:1.6; color:var(--text-dim); max-width:32ch; margin:0; }
+.foot-cols{ display:flex; gap:56px; flex-wrap:wrap; }
+.foot-col h4{ font-size:12px; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.04em; margin:0 0 16px; }
+.foot-col{ display:flex; flex-direction:column; gap:11px; }
+.foot-col a{ font-size:14px; color:var(--text); text-decoration:none; }
+.foot-col a:hover{ color:var(--accent); }
+.foot-social{ display:flex; gap:14px; }
+.foot-social a{ color:var(--text); display:flex; }
+.foot-social a:hover{ color:var(--accent); }
+.foot-social svg{ width:18px; height:18px; }
+.foot-bottom{ display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; padding-top:24px; font-size:12.5px; color:var(--text-dim); }
+
+.page-head{ max-width:1240px; margin-inline:auto; padding:56px 24px 8px; }
+@media (min-width:760px){ .page-head{ padding:72px 48px 8px; } }
+.page-head h1{ font-weight:300; font-size:clamp(28px,4vw,42px); letter-spacing:-0.015em; margin:0 0 10px; }
+.page-head p{ margin:0; font-size:15.5px; color:var(--text-dim); max-width:62ch; line-height:1.6; }
+
+.search-wrap{ max-width:1240px; margin-inline:auto; padding:32px 24px 90px; min-width:0; }
+@media (min-width:760px){ .search-wrap{ padding:32px 48px 110px; } }
+.search-wrap hospitable-direct-mps{ display:block; width:100%; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" style="text-decoration:none;color:inherit;"><div class="brand">Inn<span>Yosemite</span></div></a>
+    <div class="nav-links">
+      <a href="/#homes">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div class="nav-social">
+        <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+      </div>
+      <a href="/search" class="nav-cta">Check availability</a>
+    </div>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+      <a href="/#homes">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/faq">FAQ</a>
+      <a href="/contact">Contact</a>
+    </div>
+</nav>
+
+<div class="page-head">
+  <h1>Check availability</h1>
+  <p>Search dates across all three homes and book straight with us &mdash; no platform fees.</p>
+</div>
+
+<div class="search-wrap">
+  <script src="https://hospitable.b-cdn.net/direct-property-search-widget/hospitable-search-widget.prod.js"></script>
+  <hospitable-direct-mps identifier="8118c227-9dc1-4135-8639-78da843a6044" type="custom"></hospitable-direct-mps>
+</div>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Inn<span>Yosemite</span></div>
+        <p class="foot-desc">Three private retreats near Yosemite&rsquo;s South Entrance &mdash; booked straight with your host, no platform in between.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/#homes">Our Homes</a>
+          <a href="/compare">Compare</a>
+          <a href="/search">Book Direct</a>
+          <a href="/getting-here">Getting Here</a>
+          <a href="/reviews">Reviews</a>
+        </div>
+        <div class="foot-col">
+          <h4>More</h4>
+          <a href="/blog">Blog</a>
+          <a href="/faq">FAQ</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h4>Follow</h4>
+          <div class="foot-social">
+            <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 InnYosemite. Hosted directly by Hari.</span>
+      <span>Booking secured by Hospitable</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var panel = document.getElementById('navMobile');
+  if(!toggle || !panel) return;
+  function closeMenu(){
+    panel.classList.remove('is-open');
+    toggle.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu(){
+    panel.classList.add('is-open');
+    toggle.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+  toggle.addEventListener('click', function(){
+    if(panel.classList.contains('is-open')) closeMenu(); else openMenu();
+  });
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeMenu();
+  });
+})();
+</script>
+
+<script>
+(function(){
+  function wireHospitableWidget(host){
+    if(!host || host.__innWired) return;
+    host.style.setProperty('--hospitable-primary-color', '#16181A');
+    function patch(){
+      var sr = host.shadowRoot;
+      if(!sr) return false;
+      if(!sr.querySelector('style[data-inn-patch]')){
+        var style = document.createElement('style');
+        style.setAttribute('data-inn-patch', '');
+        style.textContent =
+          '.search-bar-container{ width:100% !important; max-width:100% !important; left:0 !important; margin-left:0 !important; padding:0 !important; }' +
+          'button.search-btn{ border-radius:100px !important; padding:0 24px !important; width:auto !important; min-width:150px !important; white-space:nowrap !important; font-family:"Inter",system-ui,sans-serif !important; font-size:13.5px !important; font-weight:500 !important; }';
+        sr.appendChild(style);
+      }
+      var done = false;
+      sr.querySelectorAll('button.search-btn').forEach(function(btn){
+        if(btn.textContent.trim() === 'Search'){
+          btn.textContent = 'Check availability';
+          done = true;
+        }
+      });
+      return done;
+    }
+    if(patch()){ host.__innWired = true; return; }
+    var tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      if(patch() || tries > 40){ clearInterval(iv); host.__innWired = true; }
+    }, 250);
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('hospitable-direct-mps').forEach(wireHospitableWidget);
+  });
+})();
+</script>
+</body>
+</html>

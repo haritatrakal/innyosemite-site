@@ -1,0 +1,356 @@
+<meta charset="utf-8">
+<title>Getting Here — InnYosemite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-alt:#F7F6F3; --text:#16181A; --text-dim:#6B6F76;
+  --line: rgba(22,24,26,0.09); --accent:#B5691F; --accent-ink:#FFFFFF; --surface:#FFFFFF;
+  color-scheme: light;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Inter",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+.wrap{ max-width:1240px; margin-inline:auto; padding-inline:24px; }
+@media (min-width:760px){ .wrap{ padding-inline:48px; } }
+
+/* ---------- nav (shared) ---------- */
+.nav{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.nav-inner{ max-width:1240px; margin-inline:auto; padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+@media (min-width:760px){ .nav-inner{ padding:22px 48px; } }
+.brand{ font-size:16px; font-weight:600; letter-spacing:-0.01em; }
+.brand span{ color:var(--accent); font-weight:600; }
+.nav-links{ display:none; gap:32px; font-size:14px; color:var(--text-dim); }
+@media (min-width:860px){ .nav-links{ display:flex; } }
+.nav-links a{ color:inherit; text-decoration:none; }
+.nav-links a:hover{ color:var(--text); }
+.nav-cta{ font-size:13.5px; font-weight:500; padding:10px 20px; border-radius:100px; background:var(--text); color:#fff; text-decoration:none; white-space:nowrap; }
+.nav-cta:hover{ background:var(--accent); }
+.nav-right{ display:flex; align-items:center; gap:18px; }
+.nav-social{ display:none; align-items:center; gap:14px; }
+@media (min-width:860px){ .nav-social{ display:flex; } }
+.nav-social a{ color:var(--text-dim); display:flex; }
+.nav-social a:hover{ color:var(--accent); }
+.nav-social svg{ width:17px; height:17px; }
+
+.nav-toggle{ display:flex; align-items:center; justify-content:center; width:38px; height:38px; border:none; background:transparent; cursor:pointer; color:var(--text); padding:0; flex:none; }
+@media (min-width:860px){ .nav-toggle{ display:none; } }
+.nav-toggle svg{ width:22px; height:22px; }
+.nav-toggle .icon-close{ display:none; }
+.nav-toggle.is-open .icon-menu{ display:none; }
+.nav-toggle.is-open .icon-close{ display:block; }
+.nav-mobile{ display:none; flex-direction:column; background:var(--surface); border-bottom:1px solid var(--line); padding:4px 24px 14px; }
+@media (min-width:760px){ .nav-mobile{ padding:4px 48px 18px; } }
+.nav-mobile.is-open{ display:flex; }
+@media (min-width:860px){ .nav-mobile{ display:none !important; } }
+.nav-mobile a{ padding:13px 2px; font-size:15px; color:var(--text); text-decoration:none; border-bottom:1px solid var(--line); }
+.nav-mobile a:last-child{ border-bottom:none; }
+.nav-mobile a:hover{ color:var(--accent); }
+
+/* ---------- footer ---------- */
+.site-footer{ background:var(--bg-alt); border-top:1px solid var(--line); padding:72px 24px 28px; }
+@media (min-width:760px){ .site-footer{ padding:88px 48px 32px; } }
+.foot-inner{ max-width:1240px; margin-inline:auto; }
+.foot-grid{ display:flex; flex-direction:column; gap:48px; padding-bottom:48px; border-bottom:1px solid var(--line); }
+@media (min-width:760px){ .foot-grid{ flex-direction:row; justify-content:space-between; gap:24px; } }
+.foot-brand{ font-size:17px; font-weight:600; letter-spacing:-0.01em; margin-bottom:14px; }
+.foot-brand span{ color:var(--accent); }
+.foot-desc{ font-size:14px; line-height:1.6; color:var(--text-dim); max-width:32ch; margin:0; }
+.foot-cols{ display:flex; gap:56px; flex-wrap:wrap; }
+.foot-col h4{ font-size:12px; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.04em; margin:0 0 16px; }
+.foot-col{ display:flex; flex-direction:column; gap:11px; }
+.foot-col a{ font-size:14px; color:var(--text); text-decoration:none; }
+.foot-col a:hover{ color:var(--accent); }
+.foot-social{ display:flex; gap:14px; }
+.foot-social a{ color:var(--text); display:flex; }
+.foot-social a:hover{ color:var(--accent); }
+.foot-social svg{ width:18px; height:18px; }
+.foot-bottom{ display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; padding-top:24px; font-size:12.5px; color:var(--text-dim); }
+
+/* ---------- getting here ---------- */
+.gh-head{ max-width:1240px; margin-inline:auto; padding:56px 24px 8px; }
+@media (min-width:760px){ .gh-head{ padding:72px 48px 8px; } }
+.gh-head h1{ font-weight:300; font-size:clamp(28px,4vw,42px); letter-spacing:-0.015em; margin:0 0 10px; }
+.gh-head p{ margin:0; font-size:15.5px; color:var(--text-dim); max-width:62ch; line-height:1.6; }
+
+.gh-cards{ max-width:1240px; margin-inline:auto; padding:40px 24px 8px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+@media (max-width:900px){ .gh-cards{ grid-template-columns:1fr; padding:32px 24px 8px; } }
+@media (min-width:760px){ .gh-cards{ padding:40px 48px 8px; } }
+.gh-card{ display:flex; flex-direction:column; border:1px solid var(--line); border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; background:var(--surface); transition:box-shadow .2s ease, transform .2s ease; }
+.gh-card:hover{ box-shadow:0 10px 28px rgba(22,24,26,0.09); transform:translateY(-2px); }
+.gh-card:hover .gh-card-cta{ color:var(--accent); gap:9px; }
+.gh-card-hero{ position:relative; height:168px; background-size:cover; background-position:center; }
+.gh-card-icon{ position:absolute; bottom:-18px; left:20px; width:40px; height:40px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:19px; box-shadow:0 3px 10px rgba(0,0,0,0.16); }
+.gh-card-body{ padding:30px 24px 22px; }
+.gh-card h3{ margin:0 0 4px; font-size:18px; font-weight:600; letter-spacing:-0.01em; }
+.gh-card .gh-sub{ font-size:13px; color:var(--text-dim); margin:0 0 18px; }
+.gh-dist{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+.gh-dist li{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; font-size:14px; border-bottom:1px solid var(--line); padding-bottom:12px; }
+.gh-dist li:last-child{ border-bottom:none; padding-bottom:0; }
+.gh-dist .place{ color:var(--text); }
+.gh-dist .time{ color:var(--accent); font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.gh-card-cta{ display:inline-flex; align-items:center; gap:6px; margin-top:18px; font-size:13px; font-weight:500; color:var(--text); transition:gap .15s ease, color .15s ease; }
+.gh-note{ max-width:1240px; margin-inline:auto; padding:18px 24px 0; font-size:12.5px; color:var(--text-dim); }
+@media (min-width:760px){ .gh-note{ padding:18px 48px 0; } }
+
+.gh-section{ max-width:1240px; margin-inline:auto; padding:56px 24px; }
+@media (min-width:760px){ .gh-section{ padding:72px 48px; } }
+.gh-section h2{ font-weight:500; font-size:24px; letter-spacing:-0.01em; margin:0 0 28px; }
+.gh-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px 28px; }
+@media (max-width:700px){ .gh-grid{ grid-template-columns:1fr; } }
+.gh-item{ border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--surface); }
+.gh-item-photo{ height:148px; background-size:cover; background-position:center; }
+.gh-item-body{ padding:18px 20px 20px; }
+.gh-item h4{ margin:0 0 6px; font-size:15.5px; font-weight:600; }
+.gh-item p{ margin:0; font-size:14.5px; line-height:1.65; color:var(--text-dim); }
+
+.gh-route{ background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.gh-route-inner{ max-width:1240px; margin-inline:auto; padding:56px 24px; display:grid; grid-template-columns:repeat(2,1fr); gap:28px 40px; }
+@media (max-width:700px){ .gh-route-inner{ grid-template-columns:1fr; } }
+@media (min-width:760px){ .gh-route-inner{ padding:64px 48px; } }
+.gh-route h2{ grid-column:1 / -1; font-weight:500; font-size:24px; letter-spacing:-0.01em; margin:0 0 4px; }
+.gh-route-item h4{ margin:0 0 6px; font-size:15px; font-weight:600; }
+.gh-route-item p{ margin:0; font-size:14.5px; line-height:1.65; color:var(--text-dim); }
+
+.gh-cta{ max-width:1240px; margin-inline:auto; padding:56px 24px 80px; text-align:center; }
+@media (min-width:760px){ .gh-cta{ padding:64px 48px 96px; } }
+.gh-cta h2{ font-weight:300; font-size:clamp(22px,3vw,30px); letter-spacing:-0.01em; margin:0 0 14px; }
+.gh-cta p{ margin:0 0 22px; font-size:15px; color:var(--text-dim); }
+.gh-cta a{ display:inline-block; font-size:14px; font-weight:500; padding:13px 28px; border-radius:100px; background:var(--text); color:#fff; text-decoration:none; }
+.gh-cta a:hover{ background:var(--accent); }
+</style>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" style="text-decoration:none;color:inherit;"><div class="brand">Inn<span>Yosemite</span></div></a>
+    <div class="nav-links">
+      <a href="/#homes">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div class="nav-social">
+        <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+      </div>
+      <a href="/" class="nav-cta">Our Homes</a>
+    </div>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+      <a href="/#homes">Our Homes</a>
+      <a href="/compare">Compare</a>
+      <a href="/search">Book Direct</a>
+      <a href="/getting-here">Getting Here</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </div>
+</nav>
+
+<div class="gh-head">
+  <h1>🧭 Getting here</h1>
+  <p>All three homes sit within a few minutes of each other along Highway 41, in the Sierra foothills between Oakhurst and Yosemite&rsquo;s South Entrance. Drive times below are approximate and depend on season and traffic. Tap a home to see photos and book.</p>
+</div>
+
+<div class="gh-cards">
+  <a href="/sunset-terrace" class="gh-card">
+    <div class="gh-card-hero" style="background-image:url('https://assets.hospitable.com/property_images/1894136/Sdvb8LXgUxAgy0QnDcaLP2Ap75saw1xBjWEIGjPZ.jpg')">
+      <span class="gh-card-icon">🌇</span>
+    </div>
+    <div class="gh-card-body">
+      <h3>Sunset Terrace</h3>
+      <p class="gh-sub">Coarsegold, CA</p>
+      <ul class="gh-dist">
+        <li><span class="place">Downtown Oakhurst</span><span class="time">~10 min</span></li>
+        <li><span class="place">Bass Lake</span><span class="time">~20 min</span></li>
+        <li><span class="place">Yosemite South Entrance</span><span class="time">~30 min</span></li>
+        <li><span class="place">Mariposa Grove</span><span class="time">~35 min</span></li>
+        <li><span class="place">Chukchansi Gold Resort &amp; Casino</span><span class="time">~10 min</span></li>
+        <li><span class="place">Fresno Yosemite Int&rsquo;l Airport</span><span class="time">~50 min</span></li>
+      </ul>
+      <span class="gh-card-cta">View property &rarr;</span>
+    </div>
+  </a>
+  <a href="/woodustay" class="gh-card">
+    <div class="gh-card-hero" style="background-image:url('https://assets.hospitable.com/property_images/1894138/BwIjQVjAuaSyAGs3uRdsVGpuHKTDsb1Snzj4sBGq.jpg')">
+      <span class="gh-card-icon">🌲</span>
+    </div>
+    <div class="gh-card-body">
+      <h3>WoodUStay</h3>
+      <p class="gh-sub">Coarsegold, CA</p>
+      <ul class="gh-dist">
+        <li><span class="place">Downtown Oakhurst</span><span class="time">~5 min</span></li>
+        <li><span class="place">Bass Lake</span><span class="time">~10 min</span></li>
+        <li><span class="place">Yosemite South Entrance</span><span class="time">~25 min</span></li>
+        <li><span class="place">Mariposa Grove</span><span class="time">~30 min</span></li>
+        <li><span class="place">Chukchansi Gold Resort &amp; Casino</span><span class="time">~20 min</span></li>
+        <li><span class="place">Fresno Yosemite Int&rsquo;l Airport</span><span class="time">~50 min</span></li>
+      </ul>
+      <span class="gh-card-cta">View property &rarr;</span>
+    </div>
+  </a>
+  <a href="/casa-rio" class="gh-card">
+    <div class="gh-card-hero" style="background-image:url('https://assets.hospitable.com/property_images/1925634/oRAZgd9hGAYEbLCRpFZrqjC0YdNUPg8KSMnL77fY.jpg')">
+      <span class="gh-card-icon">🏞️</span>
+    </div>
+    <div class="gh-card-body">
+      <h3>Casa Rio</h3>
+      <p class="gh-sub">Oakhurst, CA</p>
+      <ul class="gh-dist">
+        <li><span class="place">Downtown Oakhurst</span><span class="time">~5 min</span></li>
+        <li><span class="place">Bass Lake</span><span class="time">~10 min</span></li>
+        <li><span class="place">Yosemite South Entrance</span><span class="time">~25 min</span></li>
+        <li><span class="place">Mariposa Grove</span><span class="time">~30 min</span></li>
+        <li><span class="place">Chukchansi Gold Resort &amp; Casino</span><span class="time">~20 min</span></li>
+        <li><span class="place">Fresno Yosemite Int&rsquo;l Airport</span><span class="time">~1 hr 5 min</span></li>
+      </ul>
+      <span class="gh-card-cta">View property &rarr;</span>
+    </div>
+  </a>
+</div>
+<p class="gh-note">Exact address and door codes are sent after booking.</p>
+
+<div class="gh-section">
+  <h2>🌄 While you&rsquo;re here</h2>
+  <div class="gh-grid">
+    <div class="gh-item">
+      <div class="gh-item-photo" style="background-image:url('https://images.unsplash.com/photo-1565490952509-989db0cdb8ca?auto=format&amp;fit=crop&amp;w=640&amp;q=80')"></div>
+      <div class="gh-item-body">
+        <h4>🏔️ Yosemite National Park</h4>
+        <p>Iconic landmarks, waterfalls, and hiking trails are about a 25&ndash;35 minute drive from any of the three homes via the South Entrance &mdash; including the giant sequoias of Mariposa Grove.</p>
+      </div>
+    </div>
+    <div class="gh-item">
+      <div class="gh-item-photo" style="background-image:url('https://images.unsplash.com/photo-1617720585089-986bacbe40d8?auto=format&amp;fit=crop&amp;w=640&amp;q=80')"></div>
+      <div class="gh-item-body">
+        <h4>🚤 Bass Lake</h4>
+        <p>A short hop away for swimming, boating, and lake days in the sun &mdash; one of the easiest ways to cool off between Yosemite excursions.</p>
+      </div>
+    </div>
+    <div class="gh-item">
+      <div class="gh-item-photo" style="background-image:url('https://images.unsplash.com/photo-1761850648640-2ee5870ee883?auto=format&amp;fit=crop&amp;w=640&amp;q=80')"></div>
+      <div class="gh-item-body">
+        <h4>🛍️ Downtown Oakhurst</h4>
+        <p>The closest town to all three homes, with restaurants, grocery stores, and local shops for everything you need before or after a day on the trail.</p>
+      </div>
+    </div>
+    <div class="gh-item">
+      <div class="gh-item-photo" style="background-image:url('/images/chukchansi-casino.jpg')"></div>
+      <div class="gh-item-body">
+        <h4>🎰 Chukchansi Gold Resort &amp; Casino</h4>
+        <p>Gaming, dining, and entertainment just minutes away &mdash; a change of pace for an evening in.</p>
+      </div>
+    </div>
+    <div class="gh-item">
+      <div class="gh-item-photo" style="background-image:url('https://images.unsplash.com/photo-1779397144136-72e790df7cdd?auto=format&amp;fit=crop&amp;w=640&amp;q=80')"></div>
+      <div class="gh-item-body">
+        <h4>🏛️ Coarsegold Historic Village</h4>
+        <p>A quaint small-town detour with antique shops and local charm, a short drive from the properties.</p>
+      </div>
+    </div>
+    <div class="gh-item">
+      <div class="gh-item-photo" style="background-image:url('https://images.unsplash.com/photo-1765338022950-29fef6796d5c?auto=format&amp;fit=crop&amp;w=640&amp;q=80')"></div>
+      <div class="gh-item-body">
+        <h4>🥾 Outdoor recreation</h4>
+        <p>The surrounding Sierra National Forest offers hiking, mountain biking, and horseback riding right in the area &mdash; no need to drive all the way into the park.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gh-route">
+  <div class="gh-route-inner">
+    <h2>🗺️ Finding your way</h2>
+    <div class="gh-route-item">
+      <h4>🚗 Driving in</h4>
+      <p>All three homes are just off Highway 41, which runs directly between Fresno, Oakhurst, and Yosemite&rsquo;s South Entrance &mdash; the most direct route whether you&rsquo;re coming from the Bay Area or Southern California.</p>
+    </div>
+    <div class="gh-route-item">
+      <h4>✈️ Flying in</h4>
+      <p>Fresno Yosemite International Airport (FAT) is the closest major airport, roughly an hour from all three properties, with regional flights and rental cars on-site.</p>
+    </div>
+  </div>
+</div>
+
+<div class="gh-cta">
+  <h2>🌟 Ready to book your stay?</h2>
+  <p>Check live availability across all three homes and book direct &mdash; no platform fees.</p>
+  <a href="/search">Check availability</a>
+</div>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Inn<span>Yosemite</span></div>
+        <p class="foot-desc">Three private retreats near Yosemite&rsquo;s South Entrance &mdash; booked straight with your host, no platform in between.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="/#homes">Our Homes</a>
+          <a href="/compare">Compare</a>
+          <a href="/search">Book Direct</a>
+          <a href="/getting-here">Getting Here</a>
+          <a href="/reviews">Reviews</a>
+        </div>
+        <div class="foot-col">
+          <h4>More</h4>
+          <a href="/blog">Blog</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h4>Follow</h4>
+          <div class="foot-social">
+            <a href="#" aria-label="Instagram" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="Facebook" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h2.5l0.5-4H13V7a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 InnYosemite. Hosted directly by Hari.</span>
+      <span>Booking secured by Hospitable</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var panel = document.getElementById('navMobile');
+  if(!toggle || !panel) return;
+  function closeMenu(){
+    panel.classList.remove('is-open');
+    toggle.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu(){
+    panel.classList.add('is-open');
+    toggle.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+  toggle.addEventListener('click', function(){
+    if(panel.classList.contains('is-open')) closeMenu(); else openMenu();
+  });
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeMenu();
+  });
+})();
+</script>
