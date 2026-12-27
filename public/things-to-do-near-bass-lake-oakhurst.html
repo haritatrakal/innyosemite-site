@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +36,7 @@
     { "@type": "ListItem", "position": 3, "item": { "@type": "TouristAttraction", "name": "Bass Lake Boating & Swimming", "description": "Pontoon, ski boat, jet ski, and kayak rentals at Bass Lake." } },
     { "@type": "ListItem", "position": 4, "item": { "@type": "TouristAttraction", "name": "Chukchansi Gold Resort & Casino", "description": "A 24-hour casino floor, restaurants, spa, and live entertainment in Coarsegold." } },
     { "@type": "ListItem", "position": 5, "item": { "@type": "TouristAttraction", "name": "Oakhurst Farmers Market", "description": "A seasonal summer farmers market in downtown Oakhurst." } },
-    { "@type": "ListItem", "position": 6, "item": { "@type": "TouristAttraction", "name": "Gas, Groceries & Essentials in Oakhurst", "description": "Grocery store, gas stations, and local shops along Highway 41 in Oakhurst." } }
+    { "@type": "ListItem", "position": 6, "item": { "@type": "TouristAttraction", "name": "Gas, Groceries & Essentials in Oakhurst", "description": "Gas stations, grocery stores, pharmacies, a hardware store, banks, gift shops, propane refill, and EV charging along Highway 41 in Oakhurst." } }
   ]
 }
 </script>
@@ -68,6 +69,11 @@
       "@type": "Question",
       "name": "When does the Oakhurst farmers market run?",
       "acceptedAnswer": { "@type": "Answer", "text": "It's a seasonal market, roughly June through September. Exact days, hours, and location shift from year to year, so it's worth checking a current local listing before planning a trip around it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there EV charging or a propane refill option near Oakhurst?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes to both. There's a 24/7 Tesla Supercharger at The Oakhurst Inn on Highway 41 (non-Tesla EVs need a NACS adapter), plus a handful of Level 2 chargers around town. For propane, Suburban Propane's Oakhurst retail office offers cylinder refills on weekdays — call ahead to confirm they can do a small grill or fire-pit tank." }
     }
   ]
 }
@@ -246,6 +252,46 @@ figure.td-stop-photo{ margin:4px 0 16px; }
 .td-faq details[open] summary::after{ content:"\2212"; }
 .td-faq details p{ margin:12px 0 0; font-size:14.5px; line-height:1.68; color:var(--text-dim); max-width:66ch; }
 
+/* ---------- essentials directory ---------- */
+.td-essentials{ max-width:1000px; margin-inline:auto; padding:48px 24px 8px; }
+@media (min-width:760px){ .td-essentials{ padding:56px 48px 8px; } }
+.td-essentials h2{ font-weight:500; font-size:22px; letter-spacing:-0.01em; margin:0 0 6px; }
+.td-ess-note{ margin:0 0 24px; font-size:14px; color:var(--text-dim); max-width:62ch; }
+.td-ess-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+@media (max-width:700px){ .td-ess-grid{ grid-template-columns:1fr; } }
+.td-ess-card{ border:1px solid var(--line); border-radius:12px; padding:18px 20px 20px; background:var(--bg-alt); }
+.td-ess-card h3{ margin:0 0 12px; font-size:14.5px; font-weight:600; }
+.td-ess-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.td-ess-list li{ font-size:13.5px; line-height:1.5; }
+.td-ess-list .ess-name{ font-weight:500; color:var(--text); }
+.td-ess-list .ess-addr{ display:block; color:var(--text-dim); font-size:12.5px; }
+.td-ess-list .ess-note{ display:block; color:var(--text-dim); font-size:12.5px; font-style:italic; }
+
+/* ---------- essentials map ---------- */
+.td-map-wrap{ margin:0 0 34px; }
+.td-filter-bar{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+.td-chip{ display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:500; padding:8px 14px; border-radius:100px; border:1px solid var(--line); background:var(--surface); color:var(--text); cursor:pointer; user-select:none; transition:background .15s ease, border-color .15s ease, color .15s ease; -webkit-tap-highlight-color:transparent; }
+.td-chip:hover{ border-color:var(--accent); }
+.td-chip.is-active{ background:var(--text); border-color:var(--text); color:#fff; }
+.td-chip.is-homes{ border-color:rgba(181,105,31,0.45); }
+.td-chip.is-homes.is-active{ background:var(--accent); border-color:var(--accent); }
+#essentialsMap{ width:100%; height:440px; border-radius:14px; border:1px solid var(--line); background:var(--bg-alt); z-index:0; }
+@media (max-width:700px){ #essentialsMap{ height:360px; } }
+.td-map-legend{ display:flex; flex-wrap:wrap; gap:16px; margin:12px 0 0; font-size:12px; color:var(--text-dim); }
+.td-map-legend span{ display:inline-flex; align-items:center; gap:6px; }
+.td-map-legend i{ width:10px; height:10px; border-radius:50%; display:inline-block; flex:none; }
+.td-map-legend i.leg-home{ background:#B5691F; }
+.td-map-legend i.leg-other{ background:#3F4752; }
+.td-map-foot{ margin:12px 0 0; font-size:12.5px; line-height:1.6; color:var(--text-dim); max-width:66ch; }
+.td-home-pin{ background:#B5691F; border:2px solid #fff; border-radius:50% 50% 50% 0; width:30px; height:30px; transform:rotate(-45deg); box-shadow:0 2px 6px rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center; }
+.td-home-pin span{ transform:rotate(45deg); font-size:14px; }
+.td-ess-pin{ background:#3F4752; border:2px solid #fff; border-radius:50%; width:24px; height:24px; box-shadow:0 2px 5px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; font-size:12px; }
+.td-popup h4{ margin:0 0 4px; font-size:13.5px; font-family:"Inter",system-ui,sans-serif; }
+.td-popup p{ margin:0 0 3px; font-size:12.5px; color:#555; line-height:1.5; }
+.td-popup .td-popup-approx{ font-style:italic; color:#999; }
+.td-popup a.td-popup-cta{ display:inline-block; margin-top:5px; font-size:12.5px; font-weight:600; color:#B5691F; text-decoration:none; }
+.td-popup a.td-popup-cta:hover{ text-decoration:underline; }
+
 @media print{
   .nav, .nav-mobile, .site-footer, .td-hero, .td-intro, .td-timeline, .td-safety, .td-base, .td-cta, .td-faq, .td-print-btn{ display:none !important; }
   .td-checklist{ border:none; }
@@ -400,10 +446,113 @@ figure.td-stop-photo{ margin:4px 0 16px; }
         <li class="td-tag">Good for: Everyone</li>
         <li><b>Drive</b>5–10 min from our homes</li>
       </ul>
-      <p>Oakhurst is the closest town to all three homes and the practical last stop before heading into the park or out to the lake: a Vons grocery store, several gas stations along Highway 41 (Chevron and 76, among others), plus pharmacies and local shops. Fuel up and stock the fridge here — once you're past the South Entrance or out at Bass Lake, options thin out fast.</p>
+      <p>Oakhurst is the closest town to all three homes and the practical last stop before heading into the park or out to the lake: gas stations along Highway 41 (Chevron and 76, among others), plus the grocery, pharmacy, hardware, bank, and gift options below. Fuel up and stock the fridge here — once you're past the South Entrance or out at Bass Lake, options thin out fast. Full directory just below.</p>
     </div>
   </div>
 
+</div>
+
+<div class="td-essentials">
+  <h2>🗺️ Oakhurst essentials directory</h2>
+  <p class="td-ess-note">Everything else you might need during your stay, all within a few minutes of Highway 41 in Oakhurst. These are independent local businesses, not affiliated with InnYosemite — hours, menus, and inventory change, so a quick call or map check before you go is always worth it.</p>
+
+  <div class="td-map-wrap">
+    <div class="td-filter-bar" id="essFilterBar">
+      <button type="button" class="td-chip is-homes is-active" data-cat="homes">🏡 Our homes</button>
+      <button type="button" class="td-chip is-active" data-cat="eateries">🍽️ Eateries &amp; coffee</button>
+      <button type="button" class="td-chip is-active" data-cat="grocery">🛒 Grocery</button>
+      <button type="button" class="td-chip is-active" data-cat="pharmacy">💊 Pharmacy</button>
+      <button type="button" class="td-chip is-active" data-cat="gifts">🧁 Gifts &amp; treats</button>
+      <button type="button" class="td-chip is-active" data-cat="hardware">🔧 Hardware</button>
+      <button type="button" class="td-chip is-active" data-cat="bank">🏧 Bank &amp; ATM</button>
+      <button type="button" class="td-chip is-active" data-cat="propane">🔥 Propane</button>
+      <button type="button" class="td-chip is-active" data-cat="ev">🔌 EV charging</button>
+      <button type="button" class="td-chip" data-cat="outdoors">🥾 Trails &amp; lake</button>
+      <button type="button" class="td-chip" data-cat="casino">🎰 Casino</button>
+    </div>
+    <div id="essentialsMap" role="application" aria-label="Map of InnYosemite homes and nearby Oakhurst essentials"></div>
+    <div class="td-map-legend">
+      <span><i class="leg-home"></i> InnYosemite homes</span>
+      <span><i class="leg-other"></i> Local businesses &amp; stops</span>
+    </div>
+    <p class="td-map-foot">Tap a category above to show or hide it on the map. A few markers are labeled "approximate location" — public map data couldn't pin the exact building, so use the address in the directory below instead. Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+  </div>
+
+  <div class="td-ess-grid">
+
+    <div class="td-ess-card">
+      <h3>🍽️ Local eateries by cuisine</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Mountain Oaks Cafe</span> — American<span class="ess-addr">40282 Hwy 41</span></li>
+        <li><span class="ess-name">Smokehouse 41</span> — BBQ<span class="ess-addr">40713 Hwy 41</span></li>
+        <li><span class="ess-name">Mariscos Colima</span> &amp; <span class="ess-name">El Cid</span> — Mexican<span class="ess-addr">40208 &amp; 41939 Hwy 41</span></li>
+        <li><span class="ess-name">Taste of China</span> — Chinese<span class="ess-addr">40034 Hwy 49</span></li>
+        <li><span class="ess-name">Tandoori Express</span> — Indian<span class="ess-addr">40278 Road 425A</span></li>
+        <li><span class="ess-name">Pete's Place</span> — Greek<span class="ess-addr">40093 Hwy 41</span></li>
+        <li><span class="ess-name">Round Table Pizza</span> — Pizza<span class="ess-addr">40034 Hwy 49</span></li>
+        <li><span class="ess-name">South Gate Brewing Company</span> — Brewery &amp; pub food<span class="ess-addr">40233 Enterprise Dr</span></li>
+        <li><span class="ess-name">The Elderberry House</span> — Fine dining, special occasions<span class="ess-addr">48688 Victoria Ln</span></li>
+        <li><span class="ess-name">Clouds Rest Coffee</span> — Coffee<span class="ess-addr">40120 Hwy 41</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🧁 Gifts, candy &amp; treats</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Reimer's Candies, Gifts &amp; Ice Cream</span><span class="ess-addr">41969 Hwy 41</span><span class="ess-note">Candy, ice cream, gift boxes — a classic stop on the way to or from the park</span></li>
+        <li><span class="ess-name">Oakhurst Giftworks</span><span class="ess-addr">49027 Road 426, at Hwy 41 &amp; Road 426 &middot; (559) 683-7845</span><span class="ess-note">Gifts, antiques, home décor, Yosemite souvenirs</span></li>
+        <li><span class="ess-name">Sierra Mercantile</span><span class="ess-addr">40135 Hwy 41 &middot; (559) 683-5777</span><span class="ess-note">Clothing, jewelry, Yosemite apparel &amp; home décor</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🛒 Grocery &amp; general store</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Vons</span><span class="ess-addr">40044 Hwy 49</span><span class="ess-note">Full-service supermarket, pharmacy &amp; deli</span></li>
+        <li><span class="ess-name">Grocery Outlet</span><span class="ess-addr">40301 Junction Dr</span><span class="ess-note">Discount/bargain grocery</span></li>
+        <li><span class="ess-name">Old Corral Grocery &amp; Tackle</span><span class="ess-addr">41872 Road 222</span><span class="ess-note">Groceries + fishing tackle near Bass Lake's south shore — handy if you're lake-side</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>💊 Pharmacy</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">CVS Pharmacy</span><span class="ess-addr">40044 Hwy 49 &middot; (559) 642-4227</span><span class="ess-note">Same shopping center as Vons</span></li>
+        <li><span class="ess-name">Rite Aid</span><span class="ess-addr">49060 Road 426</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🔧 Hardware</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Bryant's Ace Hardware</span><span class="ess-addr">40596 Westlake Dr &middot; (559) 683-7117</span><span class="ess-note">Worth a call ahead to confirm hours</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🏧 Bank &amp; ATM</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Community West Bank</span><span class="ess-addr">40074 Hwy 49 &middot; (559) 642-2265</span><span class="ess-note">ATM available 24/7</span></li>
+        <li><span class="ess-name">UMB Bank</span><span class="ess-addr">40061 Hwy 49 &middot; (559) 683-6442</span><span class="ess-note">Branch ATM, weekday hours</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🔥 Propane refill</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Suburban Propane</span><span class="ess-addr">41441 Hwy 41 &middot; (559) 549-0533</span><span class="ess-note">Local retail office, Mon–Fri 8am–5pm, closed weekends. Call ahead to confirm they can refill a small grill or fire-pit cylinder, not just home tanks.</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🔌 EV charging</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Tesla Supercharger — The Oakhurst Inn</span><span class="ess-addr">40489 Hwy 41</span><span class="ess-note">8 stalls, up to 250kW, open 24/7. Non-Tesla EVs need a NACS adapter.</span></li>
+        <li><span class="ess-name">A handful of Level 2 chargers</span><span class="ess-addr">Around town, incl. near Raley's &amp; Oakhurst Old Mill Village</span><span class="ess-note">Access and network vary — check PlugShare for current status before counting on one</span></li>
+      </ul>
+    </div>
+
+  </div>
 </div>
 
 <div class="td-checklist">
@@ -468,6 +617,10 @@ figure.td-stop-photo{ margin:4px 0 16px; }
   <details>
     <summary>When does the Oakhurst farmers market run?</summary>
     <p>It's a seasonal market, roughly June through September. Exact days, hours, and location shift from year to year, so it's worth checking a current local listing before planning a trip around it.</p>
+  </details>
+  <details>
+    <summary>Is there EV charging or a propane refill option near Oakhurst?</summary>
+    <p>Yes to both. There's a 24/7 Tesla Supercharger at The Oakhurst Inn on Highway 41 (non-Tesla EVs need a NACS adapter), plus a handful of Level 2 chargers around town. For propane, Suburban Propane's Oakhurst retail office offers cylinder refills on weekdays — call ahead to confirm they can do a small grill or fire-pit tank.</p>
   </details>
 </div>
 
@@ -572,5 +725,130 @@ figure.td-stop-photo{ margin:4px 0 16px; }
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape') closeMenu();
   });
+})();
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+  var mapEl = document.getElementById('essentialsMap');
+  if(!mapEl || typeof L === 'undefined') return;
+
+  // Coordinates sourced from Hospitable (3 homes) and OpenStreetMap/Photon geocoding (local businesses).
+  // approx:true = couldn't be pinned to the exact building from public map data; see the written directory for the address.
+  var HOMES = [
+    { name:'Sunset Terrace', lat:37.2933479, lng:-119.6386202, sub:'Sleeps 16 · Coarsegold, CA', href:'/sunset-terrace' },
+    { name:'WoodUStay', lat:37.2885153, lng:-119.630284, sub:'Sleeps 14 · Coarsegold, CA', href:'/woodustay' },
+    { name:'Casa Rio', lat:37.36386, lng:-119.6308409, sub:'Sleeps 10 · Oakhurst, CA', href:'/casa-rio' }
+  ];
+
+  var PLACES = [
+    // Eateries & coffee
+    { cat:'eateries', emoji:'🍽️', name:'Mountain Oaks Cafe', addr:'40282 Hwy 41', note:'American', lat:37.3335167, lng:-119.6509258 },
+    { cat:'eateries', emoji:'🍖', name:'Smokehouse 41', addr:'40713 Hwy 41', note:'BBQ', lat:37.3389396, lng:-119.6436922 },
+    { cat:'eateries', emoji:'🌮', name:'Mariscos Colima', addr:'40208 Hwy 41', note:'Mexican', lat:37.332897, lng:-119.6524874 },
+    { cat:'eateries', emoji:'🌮', name:'El Cid', addr:'41939 Hwy 41', note:'Mexican', lat:37.3586369, lng:-119.6441132 },
+    { cat:'eateries', emoji:'🥡', name:'Taste of China', addr:'40034 Hwy 49', note:'Chinese', lat:37.330623, lng:-119.6577517, approx:true },
+    { cat:'eateries', emoji:'🍛', name:'Tandoori Express', addr:'40278 Road 425A', note:'Indian', lat:37.3337583, lng:-119.6498191 },
+    { cat:'eateries', emoji:'🥙', name:"Pete's Place", addr:'40093 Hwy 41', note:'Greek', lat:37.333178, lng:-119.6572441, approx:true },
+    { cat:'eateries', emoji:'🍕', name:'Round Table Pizza', addr:'40034 Hwy 49', note:'Pizza', lat:37.330623, lng:-119.6577517 },
+    { cat:'eateries', emoji:'🍺', name:'South Gate Brewing Company', addr:'40233 Enterprise Dr', note:'Brewery & pub food', lat:37.333127, lng:-119.6602923 },
+    { cat:'eateries', emoji:'🍷', name:'The Elderberry House', addr:'48688 Victoria Ln', note:'Fine dining', lat:37.3273734, lng:-119.6614748 },
+    { cat:'eateries', emoji:'☕', name:'Clouds Rest Coffee', addr:'40120 Hwy 41', note:'Coffee', lat:37.3323423, lng:-119.6548123 },
+    // Gifts, candy & treats
+    { cat:'gifts', emoji:'🍬', name:"Reimer's Candies, Gifts & Ice Cream", addr:'41969 Hwy 41', note:'Candy, ice cream, gift boxes', lat:37.359317, lng:-119.6442488 },
+    { cat:'gifts', emoji:'🎁', name:'Oakhurst Giftworks', addr:'49027 Road 426', note:'Gifts, antiques, Yosemite souvenirs', lat:37.333178, lng:-119.6572441, approx:true },
+    { cat:'gifts', emoji:'👕', name:'Sierra Mercantile', addr:'40135 Hwy 41', note:'Clothing, jewelry, home décor', lat:37.3316334, lng:-119.6541247 },
+    // Grocery & general store
+    { cat:'grocery', emoji:'🛒', name:'Vons', addr:'40044 Hwy 49', note:'Full-service supermarket, pharmacy & deli', lat:37.3303845, lng:-119.6590362 },
+    { cat:'grocery', emoji:'🛒', name:'Grocery Outlet', addr:'40301 Junction Dr', note:'Discount/bargain grocery', lat:37.3341395, lng:-119.656658 },
+    { cat:'grocery', emoji:'🎣', name:'Old Corral Grocery & Tackle', addr:'41872 Road 222', note:'Groceries + fishing tackle, Bass Lake south shore', lat:37.2953204, lng:-119.5329762, approx:true },
+    // Pharmacy
+    { cat:'pharmacy', emoji:'💊', name:'CVS Pharmacy', addr:'40044 Hwy 49', note:'Same shopping center as Vons', lat:37.3303845, lng:-119.6590362 },
+    { cat:'pharmacy', emoji:'💊', name:'Rite Aid', addr:'49060 Road 426', note:'', lat:37.3320054, lng:-119.6515312 },
+    // Hardware
+    { cat:'hardware', emoji:'🔧', name:"Bryant's Ace Hardware", addr:'40596 Westlake Dr', note:'Worth a call ahead to confirm hours', lat:37.3388069, lng:-119.6702178 },
+    // Bank & ATM
+    { cat:'bank', emoji:'🏧', name:'Community West Bank', addr:'40074 Hwy 49', note:'ATM available 24/7', lat:37.3303845, lng:-119.6590362, approx:true },
+    { cat:'bank', emoji:'🏧', name:'UMB Bank', addr:'40061 Hwy 49', note:'Branch ATM, weekday hours', lat:37.3303845, lng:-119.6590362, approx:true },
+    // Propane
+    { cat:'propane', emoji:'🔥', name:'Suburban Propane', addr:'41441 Hwy 41', note:'Mon–Fri 8am–5pm. Call ahead to confirm small-cylinder refills.', lat:37.3341232, lng:-119.6453476, approx:true },
+    // EV charging
+    { cat:'ev', emoji:'🔌', name:'Tesla Supercharger — The Oakhurst Inn', addr:'40489 Hwy 41', note:'8 stalls, up to 250kW, 24/7. Non-Tesla EVs need a NACS adapter.', lat:37.3341232, lng:-119.6453476 },
+    // Trails & lake
+    { cat:'outdoors', emoji:'🥾', name:'Lewis Creek Trailhead', addr:'Hwy 41, north of Oakhurst', note:'Corlieu & Red Rock Falls', lat:37.41662, lng:-119.6266 },
+    { cat:'outdoors', emoji:'💧', name:'Willow Creek Trail / Angel Falls', addr:'Road 432, north shore', note:'Bass Lake day-use area', lat:37.3354154, lng:-119.5816985, approx:true },
+    { cat:'outdoors', emoji:'🚤', name:'Bass Lake Boat Rentals & Water Sports', addr:'Road 432, north shore', note:'Pontoon, ski boats, jet skis, kayaks', lat:37.3354154, lng:-119.5816985, approx:true },
+    { cat:'outdoors', emoji:'🚤', name:"Miller's Landing Resort", addr:'Road 222, south shore', note:'Boat rentals, cabins, lakeside restaurant', lat:37.2953204, lng:-119.5329762 },
+    // Casino
+    { cat:'casino', emoji:'🎰', name:'Chukchansi Gold Resort & Casino', addr:'711 Lucky Lane, Coarsegold', note:'24/7 casino floor, hotel, spa, restaurants', lat:37.211714, lng:-119.6997211 }
+  ];
+
+  var map = L.map('essentialsMap', { scrollWheelZoom:false }).setView([37.325, -119.63], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  map.on('focus', function(){ map.scrollWheelZoom.enable(); });
+  map.on('blur', function(){ map.scrollWheelZoom.disable(); });
+
+  function homeIcon(){
+    return L.divIcon({ className:'', html:'<div class="td-home-pin"><span>🏡</span></div>', iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-26] });
+  }
+  function essIcon(emoji){
+    return L.divIcon({ className:'', html:'<div class="td-ess-pin">'+emoji+'</div>', iconSize:[24,24], iconAnchor:[12,12], popupAnchor:[0,-12] });
+  }
+
+  var layers = {};
+  var allMarkers = [];
+
+  HOMES.forEach(function(h){
+    var m = L.marker([h.lat, h.lng], { icon:homeIcon(), zIndexOffset:1000 });
+    m.bindPopup('<div class="td-popup"><h4>🏡 '+h.name+'</h4><p>'+h.sub+'</p><a class="td-popup-cta" href="'+h.href+'">View home &amp; check availability &rarr;</a></div>');
+    layers.homes = layers.homes || [];
+    layers.homes.push(m);
+    allMarkers.push(m);
+  });
+
+  PLACES.forEach(function(p){
+    var m = L.marker([p.lat, p.lng], { icon:essIcon(p.emoji) });
+    var html = '<div class="td-popup"><h4>'+p.emoji+' '+p.name+'</h4>';
+    if(p.note) html += '<p>'+p.note+'</p>';
+    html += '<p>'+p.addr+'</p>';
+    if(p.approx) html += '<p class="td-popup-approx">Approximate location — see the directory below for the exact address.</p>';
+    html += '</div>';
+    m.bindPopup(html);
+    layers[p.cat] = layers[p.cat] || [];
+    layers[p.cat].push(m);
+    allMarkers.push(m);
+  });
+
+  var activeCats = {};
+  document.querySelectorAll('#essFilterBar .td-chip').forEach(function(chip){
+    var cat = chip.getAttribute('data-cat');
+    activeCats[cat] = chip.classList.contains('is-active');
+    if(activeCats[cat] && layers[cat]){
+      layers[cat].forEach(function(m){ m.addTo(map); });
+    }
+    chip.addEventListener('click', function(){
+      var on = !chip.classList.contains('is-active');
+      chip.classList.toggle('is-active', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if(!layers[cat]) return;
+      layers[cat].forEach(function(m){
+        if(on) m.addTo(map); else map.removeLayer(m);
+      });
+    });
+  });
+
+  // Fit bounds to whatever's visible on first load (homes + default-on categories)
+  var visible = [];
+  Object.keys(layers).forEach(function(cat){
+    if(activeCats[cat]) visible = visible.concat(layers[cat]);
+  });
+  if(visible.length){
+    var group = L.featureGroup(visible);
+    map.fitBounds(group.getBounds().pad(0.15));
+  }
 })();
 </script>
