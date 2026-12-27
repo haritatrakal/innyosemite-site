@@ -193,6 +193,35 @@ figure.td-stop-photo{ margin:4px 0 16px; }
 .td-cta p{ margin:0 0 22px; font-size:15px; color:var(--text-dim); }
 .td-cta a.btn{ display:inline-block; font-size:14px; font-weight:500; padding:13px 28px; border-radius:100px; background:var(--text); color:#fff; text-decoration:none; }
 .td-cta a.btn:hover{ background:var(--accent); }
+
+/* ---------- variant cards ---------- */
+.td-variants{ max-width:1000px; margin-inline:auto; padding:36px 24px 8px; }
+@media (min-width:760px){ .td-variants{ padding:40px 48px 8px; } }
+.td-variants h2{ font-weight:500; font-size:19px; letter-spacing:-0.01em; margin:0 0 18px; }
+.td-variant-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+@media (max-width:860px){ .td-variant-grid{ grid-template-columns:1fr; } }
+.td-variant-card{ border:1px solid var(--line); border-radius:12px; padding:20px 20px 22px; background:var(--bg-alt); }
+.td-variant-card h4{ margin:0 0 8px; font-size:14.5px; font-weight:600; }
+.td-variant-card p{ margin:0; font-size:13.5px; line-height:1.62; color:var(--text-dim); }
+.td-variant-card a{ color:var(--accent); }
+
+/* ---------- FAQ ---------- */
+.td-faq{ max-width:860px; margin-inline:auto; padding:16px 24px 16px; }
+@media (min-width:760px){ .td-faq{ padding:16px 48px 16px; } }
+.td-faq h2{ font-weight:500; font-size:24px; letter-spacing:-0.01em; margin:0 0 24px; }
+.td-faq details{ border-bottom:1px solid var(--line); padding:18px 0; }
+.td-faq summary{ cursor:pointer; font-size:15.5px; font-weight:500; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.td-faq summary::-webkit-details-marker{ display:none; }
+.td-faq summary::after{ content:"+"; flex:none; font-size:20px; font-weight:300; color:var(--text-dim); }
+.td-faq details[open] summary::after{ content:"\2212"; }
+.td-faq details p{ margin:12px 0 0; font-size:14.5px; line-height:1.68; color:var(--text-dim); max-width:66ch; }
+
+.td-more{ max-width:1000px; margin-inline:auto; padding:8px 24px 8px; }
+@media (min-width:760px){ .td-more{ padding:8px 48px 8px; } }
+.td-more h2{ font-weight:500; font-size:19px; letter-spacing:-0.01em; margin:0 0 14px; }
+.td-more-links{ display:flex; flex-wrap:wrap; gap:10px; }
+.td-more-links a{ font-size:13.5px; color:var(--text); text-decoration:none; background:var(--bg-alt); border:1px solid var(--line); border-radius:100px; padding:9px 16px; }
+.td-more-links a:hover{ color:var(--accent); border-color:rgba(181,105,31,0.35); }
 </style>
 
 <nav class="nav">
@@ -204,6 +233,7 @@ figure.td-stop-photo{ margin:4px 0 16px; }
       <a href="/search">Book Direct</a>
       <a href="/getting-here">Getting Here</a>
       <a href="/things-to-do-yosemite-valley-one-day">Things to Do</a>
+      <a href="/things-to-do-near-bass-lake-oakhurst">Local Area</a>
       <a href="/reviews">Reviews</a>
       <a href="/blog">Blog</a>
       <a href="/faq">FAQ</a>
@@ -227,6 +257,7 @@ figure.td-stop-photo{ margin:4px 0 16px; }
     <a href="/search">Book Direct</a>
     <a href="/getting-here">Getting Here</a>
     <a href="/things-to-do-yosemite-valley-one-day">Things to Do</a>
+    <a href="/things-to-do-near-bass-lake-oakhurst">Local Area</a>
     <a href="/reviews">Reviews</a>
     <a href="/blog">Blog</a>
     <a href="/faq">FAQ</a>
@@ -251,6 +282,24 @@ figure.td-stop-photo{ margin:4px 0 16px; }
 <div class="td-intro">
   <p>Yosemite Valley rewards a plan. It's compact enough to see in a day, but spread out enough that bouncing between trailheads without a route wastes hours you'd rather spend on the trail. This is a chronological, start-to-finish itinerary — the overlook, the easy waterfalls, the steeper climb up the Mist Trail, and a sunset finish at Glacier Point — with the stats for each leg so you know what you're signing up for.</p>
     <p>If you're staying at one of our three homes near the <a href="/getting-here">South Entrance</a> — <a href="/sunset-terrace">Sunset Terrace</a>, <a href="/woodustay">WoodUStay</a>, or <a href="/casa-rio">Casa Rio</a> — it's roughly a 25–35 minute drive to the valley floor, so an early start makes the most of the day. Trail distances and elevation figures below are approximate and reflect typical summer/fall conditions; always check current trail and road status at <a href="https://www.nps.gov/yose/planyourvisit/conditions.htm" target="_blank" rel="noopener">nps.gov/yose</a> before you go.</p>
+</div>
+
+<div class="td-variants">
+  <h2>Three ways to do this day</h2>
+  <div class="td-variant-grid">
+    <div class="td-variant-card">
+      <h4>👨‍👩‍👧 Traveling with kids</h4>
+      <p>Keep stops 1–3 (the valley overlook, Bridalveil, and Yosemite Falls) — all easy, stroller-friendly walks — then skip the Mist Trail's granite steps and the Nevada Fall extension. Swap in the Valley Loop Trail or a stop at Mirror Lake instead, and still close with Glacier Point for sunset.</p>
+    </div>
+    <div class="td-variant-card">
+      <h4>🥾 Just adults, want more</h4>
+      <p>Do the full route as written, including the optional Nevada Fall extension (5–6 hours on the Mist Trail alone). If you're after an even bigger day, Half Dome itself is a separate, permit-only hike — plan that months ahead, it's not a same-day add-on.</p>
+    </div>
+    <div class="td-variant-card">
+      <h4>🌧️ Short on time or mobility</h4>
+      <p>Drive the Valley loop and stop at the overlooks for El Capitan, Bridalveil, and Tunnel View, then head up to Glacier Point — every major view from pavement, no hiking required. Good for a rainy day, a tight schedule, or anyone who'd rather save their legs.</p>
+    </div>
+  </div>
 </div>
 
 <div class="td-timeline">
@@ -381,7 +430,49 @@ figure.td-stop-photo{ margin:4px 0 16px; }
         <h4>Always check current conditions</h4>
         <p>Trail, road, and shuttle status change with the season. The National Park Service keeps an up-to-date conditions page at <a href="https://www.nps.gov/yose/planyourvisit/conditions.htm" target="_blank" rel="noopener">nps.gov/yose</a> — worth a look the morning you head up.</p>
       </div>
+      <div class="td-safety-item">
+        <h4>Parking fills early</h4>
+        <p>Valley lots fill by mid-morning in peak season. Park once near your first stop and use the free shuttle for the rest of the day rather than circling for a spot at each trailhead.</p>
+      </div>
+      <div class="td-safety-item">
+        <h4>Food &amp; water in the valley</h4>
+        <p>Options are limited and spread out: Degnan's and the Village Store near Yosemite Village, or the Curry Village pizza deck. Bring more water than you think you need, and plan your food stop around the Mist Trail climb rather than after it.</p>
+      </div>
     </div>
+  </div>
+</div>
+
+<div class="td-faq">
+  <h2>Questions people ask</h2>
+  <details>
+    <summary>Is this itinerary doable with young kids?</summary>
+    <p>The first three stops — the valley overlook, Bridalveil Fall, and Yosemite Falls — are all easy, paved or near-paved walks that work fine with kids. The Mist Trail's granite steps and the Nevada Fall extension are a different story; see the "Traveling with kids" variant above for a swap.</p>
+  </details>
+  <details>
+    <summary>Can I do this without a car?</summary>
+    <p>Once you're in Yosemite Valley, yes — the free valley shuttle covers Bridalveil, Yosemite Falls, and Happy Isles (the Mist Trail trailhead). Getting into the valley itself from our properties requires a car or a tour; there's no public transit from Oakhurst.</p>
+  </details>
+  <details>
+    <summary>How crowded is the Mist Trail in summer?</summary>
+    <p>Genuinely crowded, especially midday in July and August — expect a line at the granite steps near the top. An early start (on the trail by 8am) avoids most of it.</p>
+  </details>
+  <details>
+    <summary>Is there anywhere to eat lunch along this route?</summary>
+    <p>Degnan's and the Village Store near Yosemite Village, or the Curry Village pizza deck, are the main options in the valley. There's no food on the Mist Trail itself, so plan your stop around the climb rather than after it.</p>
+  </details>
+  <details>
+    <summary>What if Yosemite Valley is too crowded or a road is closed?</summary>
+    <p>There's a full day's worth of local alternatives without entering the park — see our <a href="/things-to-do-near-bass-lake-oakhurst">Things to Do Near Bass Lake &amp; Oakhurst</a> guide for local hikes, Bass Lake boating, and more.</p>
+  </details>
+</div>
+
+<div class="td-more">
+  <h2>More ways to spend your trip</h2>
+  <div class="td-more-links">
+    <a href="/things-to-do-near-bass-lake-oakhurst">🚤 Things to Do Near Bass Lake &amp; Oakhurst</a>
+    <a href="/blog/bass-lake-oakhurst-coarsegold-guide">📍 A Local's Guide to Bass Lake, Oakhurst &amp; Coarsegold</a>
+    <a href="/blog/best-time-to-visit-yosemite">📅 Best Time to Visit Yosemite</a>
+    <a href="/blog/yosemite-firefall-2027-guide">🔥 Yosemite Firefall 2027 Guide</a>
   </div>
 </div>
 
@@ -437,6 +528,7 @@ figure.td-stop-photo{ margin:4px 0 16px; }
           <a href="/search">Book Direct</a>
           <a href="/getting-here">Getting Here</a>
           <a href="/things-to-do-yosemite-valley-one-day">Things to Do</a>
+          <a href="/things-to-do-near-bass-lake-oakhurst">Local Area</a>
           <a href="/reviews">Reviews</a>
         </div>
         <div class="foot-col">
