@@ -35,7 +35,7 @@
     { "@type": "ListItem", "position": 3, "item": { "@type": "TouristAttraction", "name": "Bass Lake Boating & Swimming", "description": "Pontoon, ski boat, jet ski, and kayak rentals at Bass Lake." } },
     { "@type": "ListItem", "position": 4, "item": { "@type": "TouristAttraction", "name": "Chukchansi Gold Resort & Casino", "description": "A 24-hour casino floor, restaurants, spa, and live entertainment in Coarsegold." } },
     { "@type": "ListItem", "position": 5, "item": { "@type": "TouristAttraction", "name": "Oakhurst Farmers Market", "description": "A seasonal summer farmers market in downtown Oakhurst." } },
-    { "@type": "ListItem", "position": 6, "item": { "@type": "TouristAttraction", "name": "Gas, Groceries & Essentials in Oakhurst", "description": "Grocery store, gas stations, and local shops along Highway 41 in Oakhurst." } }
+    { "@type": "ListItem", "position": 6, "item": { "@type": "TouristAttraction", "name": "Gas, Groceries & Essentials in Oakhurst", "description": "Gas stations, grocery stores, pharmacies, a hardware store, banks, gift shops, propane refill, and EV charging along Highway 41 in Oakhurst." } }
   ]
 }
 </script>
@@ -68,6 +68,11 @@
       "@type": "Question",
       "name": "When does the Oakhurst farmers market run?",
       "acceptedAnswer": { "@type": "Answer", "text": "It's a seasonal market, roughly June through September. Exact days, hours, and location shift from year to year, so it's worth checking a current local listing before planning a trip around it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there EV charging or a propane refill option near Oakhurst?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes to both. There's a 24/7 Tesla Supercharger at The Oakhurst Inn on Highway 41 (non-Tesla EVs need a NACS adapter), plus a handful of Level 2 chargers around town. For propane, Suburban Propane's Oakhurst retail office offers cylinder refills on weekdays — call ahead to confirm they can do a small grill or fire-pit tank." }
     }
   ]
 }
@@ -246,6 +251,21 @@ figure.td-stop-photo{ margin:4px 0 16px; }
 .td-faq details[open] summary::after{ content:"\2212"; }
 .td-faq details p{ margin:12px 0 0; font-size:14.5px; line-height:1.68; color:var(--text-dim); max-width:66ch; }
 
+/* ---------- essentials directory ---------- */
+.td-essentials{ max-width:1000px; margin-inline:auto; padding:48px 24px 8px; }
+@media (min-width:760px){ .td-essentials{ padding:56px 48px 8px; } }
+.td-essentials h2{ font-weight:500; font-size:22px; letter-spacing:-0.01em; margin:0 0 6px; }
+.td-ess-note{ margin:0 0 24px; font-size:14px; color:var(--text-dim); max-width:62ch; }
+.td-ess-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+@media (max-width:700px){ .td-ess-grid{ grid-template-columns:1fr; } }
+.td-ess-card{ border:1px solid var(--line); border-radius:12px; padding:18px 20px 20px; background:var(--bg-alt); }
+.td-ess-card h3{ margin:0 0 12px; font-size:14.5px; font-weight:600; }
+.td-ess-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.td-ess-list li{ font-size:13.5px; line-height:1.5; }
+.td-ess-list .ess-name{ font-weight:500; color:var(--text); }
+.td-ess-list .ess-addr{ display:block; color:var(--text-dim); font-size:12.5px; }
+.td-ess-list .ess-note{ display:block; color:var(--text-dim); font-size:12.5px; font-style:italic; }
+
 @media print{
   .nav, .nav-mobile, .site-footer, .td-hero, .td-intro, .td-timeline, .td-safety, .td-base, .td-cta, .td-faq, .td-print-btn{ display:none !important; }
   .td-checklist{ border:none; }
@@ -400,10 +420,90 @@ figure.td-stop-photo{ margin:4px 0 16px; }
         <li class="td-tag">Good for: Everyone</li>
         <li><b>Drive</b>5–10 min from our homes</li>
       </ul>
-      <p>Oakhurst is the closest town to all three homes and the practical last stop before heading into the park or out to the lake: a Vons grocery store, several gas stations along Highway 41 (Chevron and 76, among others), plus pharmacies and local shops. Fuel up and stock the fridge here — once you're past the South Entrance or out at Bass Lake, options thin out fast.</p>
+      <p>Oakhurst is the closest town to all three homes and the practical last stop before heading into the park or out to the lake: gas stations along Highway 41 (Chevron and 76, among others), plus the grocery, pharmacy, hardware, bank, and gift options below. Fuel up and stock the fridge here — once you're past the South Entrance or out at Bass Lake, options thin out fast. Full directory just below.</p>
     </div>
   </div>
 
+</div>
+
+<div class="td-essentials">
+  <h2>🗺️ Oakhurst essentials directory</h2>
+  <p class="td-ess-note">Everything else you might need during your stay, all within a few minutes of Highway 41 in Oakhurst. These are independent local businesses, not affiliated with InnYosemite — hours, menus, and inventory change, so a quick call or map check before you go is always worth it.</p>
+  <div class="td-ess-grid">
+
+    <div class="td-ess-card">
+      <h3>🍽️ Local eateries by cuisine</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Mountain Oaks Cafe</span> — American<span class="ess-addr">40282 Hwy 41</span></li>
+        <li><span class="ess-name">Smokehouse 41</span> — BBQ<span class="ess-addr">40713 Hwy 41</span></li>
+        <li><span class="ess-name">Mariscos Colima</span> &amp; <span class="ess-name">El Cid</span> — Mexican<span class="ess-addr">40208 &amp; 41939 Hwy 41</span></li>
+        <li><span class="ess-name">Taste of China</span> — Chinese<span class="ess-addr">40034 Hwy 49</span></li>
+        <li><span class="ess-name">Tandoori Express</span> — Indian<span class="ess-addr">40278 Road 425A</span></li>
+        <li><span class="ess-name">Pete's Place</span> — Greek<span class="ess-addr">40093 Hwy 41</span></li>
+        <li><span class="ess-name">Round Table Pizza</span> — Pizza<span class="ess-addr">40034 Hwy 49</span></li>
+        <li><span class="ess-name">South Gate Brewing Company</span> — Brewery &amp; pub food<span class="ess-addr">40233 Enterprise Dr</span></li>
+        <li><span class="ess-name">The Elderberry House</span> — Fine dining, special occasions<span class="ess-addr">48688 Victoria Ln</span></li>
+        <li><span class="ess-name">Clouds Rest Coffee</span> — Coffee<span class="ess-addr">40120 Hwy 41</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🧁 Gifts, candy &amp; treats</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Reimer's Candies, Gifts &amp; Ice Cream</span><span class="ess-addr">41969 Hwy 41</span><span class="ess-note">Candy, ice cream, gift boxes — a classic stop on the way to or from the park</span></li>
+        <li><span class="ess-name">Oakhurst Giftworks</span><span class="ess-addr">49027 Road 426, at Hwy 41 &amp; Road 426 &middot; (559) 683-7845</span><span class="ess-note">Gifts, antiques, home décor, Yosemite souvenirs</span></li>
+        <li><span class="ess-name">Sierra Mercantile</span><span class="ess-addr">40135 Hwy 41 &middot; (559) 683-5777</span><span class="ess-note">Clothing, jewelry, Yosemite apparel &amp; home décor</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🛒 Grocery &amp; general store</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Vons</span><span class="ess-addr">40044 Hwy 49</span><span class="ess-note">Full-service supermarket, pharmacy &amp; deli</span></li>
+        <li><span class="ess-name">Grocery Outlet</span><span class="ess-addr">40301 Junction Dr</span><span class="ess-note">Discount/bargain grocery</span></li>
+        <li><span class="ess-name">Old Corral Grocery &amp; Tackle</span><span class="ess-addr">41872 Road 222</span><span class="ess-note">Groceries + fishing tackle near Bass Lake's south shore — handy if you're lake-side</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>💊 Pharmacy</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">CVS Pharmacy</span><span class="ess-addr">40044 Hwy 49 &middot; (559) 642-4227</span><span class="ess-note">Same shopping center as Vons</span></li>
+        <li><span class="ess-name">Rite Aid</span><span class="ess-addr">49060 Road 426</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🔧 Hardware</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Bryant's Ace Hardware</span><span class="ess-addr">40596 Westlake Dr &middot; (559) 683-7117</span><span class="ess-note">Worth a call ahead to confirm hours</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🏧 Bank &amp; ATM</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Community West Bank</span><span class="ess-addr">40074 Hwy 49 &middot; (559) 642-2265</span><span class="ess-note">ATM available 24/7</span></li>
+        <li><span class="ess-name">UMB Bank</span><span class="ess-addr">40061 Hwy 49 &middot; (559) 683-6442</span><span class="ess-note">Branch ATM, weekday hours</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🔥 Propane refill</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Suburban Propane</span><span class="ess-addr">41441 Hwy 41 &middot; (559) 549-0533</span><span class="ess-note">Local retail office, Mon–Fri 8am–5pm, closed weekends. Call ahead to confirm they can refill a small grill or fire-pit cylinder, not just home tanks.</span></li>
+      </ul>
+    </div>
+
+    <div class="td-ess-card">
+      <h3>🔌 EV charging</h3>
+      <ul class="td-ess-list">
+        <li><span class="ess-name">Tesla Supercharger — The Oakhurst Inn</span><span class="ess-addr">40489 Hwy 41</span><span class="ess-note">8 stalls, up to 250kW, open 24/7. Non-Tesla EVs need a NACS adapter.</span></li>
+        <li><span class="ess-name">A handful of Level 2 chargers</span><span class="ess-addr">Around town, incl. near Raley's &amp; Oakhurst Old Mill Village</span><span class="ess-note">Access and network vary — check PlugShare for current status before counting on one</span></li>
+      </ul>
+    </div>
+
+  </div>
 </div>
 
 <div class="td-checklist">
@@ -468,6 +568,10 @@ figure.td-stop-photo{ margin:4px 0 16px; }
   <details>
     <summary>When does the Oakhurst farmers market run?</summary>
     <p>It's a seasonal market, roughly June through September. Exact days, hours, and location shift from year to year, so it's worth checking a current local listing before planning a trip around it.</p>
+  </details>
+  <details>
+    <summary>Is there EV charging or a propane refill option near Oakhurst?</summary>
+    <p>Yes to both. There's a 24/7 Tesla Supercharger at The Oakhurst Inn on Highway 41 (non-Tesla EVs need a NACS adapter), plus a handful of Level 2 chargers around town. For propane, Suburban Propane's Oakhurst retail office offers cylinder refills on weekdays — call ahead to confirm they can do a small grill or fire-pit tank.</p>
   </details>
 </div>
 
